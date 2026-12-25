@@ -339,6 +339,77 @@ video {
   animation-play-state: paused;
 }
 
+@keyframes drift-lr {
+  0%, 100% {
+    transform: translate(-36px, 10px) rotate(-6deg) scale(0.96);
+  }
+  50% {
+    transform: translate(38px, -18px) rotate(7deg) scale(1.05);
+  }
+}
+
+@keyframes drift-rl {
+  0%, 100% {
+    transform: translate(36px, -12px) rotate(6deg) scale(1.04);
+  }
+  50% {
+    transform: translate(-38px, 18px) rotate(-7deg) scale(0.96);
+  }
+}
+
+@keyframes sweep-lr {
+  0%, 100% {
+    transform: translate(-52px, -12px) rotate(-6deg);
+  }
+  50% {
+    transform: translate(52px, 14px) rotate(6deg);
+  }
+}
+
+@keyframes sweep-rl {
+  0%, 100% {
+    transform: translate(52px, 14px) rotate(6deg);
+  }
+  50% {
+    transform: translate(-52px, -14px) rotate(-6deg);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.12);
+  }
+}
+
+.animate-drift-lr {
+  animation: drift-lr 8s ease-in-out infinite;
+}
+
+.animate-drift-rl {
+  animation: drift-rl 8.6s ease-in-out infinite;
+}
+
+.animate-sweep-lr {
+  animation: sweep-lr 9.2s ease-in-out infinite;
+}
+
+.animate-sweep-rl {
+  animation: sweep-rl 8.8s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 6.5s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: mgSpin 28s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -349,6 +420,12 @@ video {
     transition: none !important;
   }
   .animate-float-bounce,
+  .animate-drift-lr,
+  .animate-drift-rl,
+  .animate-sweep-lr,
+  .animate-sweep-rl,
+  .animate-pulse-glow,
+  .animate-spin-slow,
   .marquee-cards-track,
   .marquee-track,
   .mg-bar-1,

@@ -27,6 +27,7 @@ import {
   ShieldIcon,
   SpinIcon,
 } from "@/src/components/AnimatedIcons";
+import { HeroBackground } from "@/src/components/HeroBackground";
 import { MediaGuard } from "@/src/components/MediaGuard";
 import { RevealBounce, ScrollScale } from "@/src/components/Motion";
 
@@ -104,8 +105,9 @@ export function HomePage() {
   return (
     <main className="bg-intrax-grid">
       {/* HERO */}
-      <section className="pt-4 pb-5 sm:pt-6 sm:pb-7">
-        <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <section className="relative pt-6 pb-8 sm:pt-10 sm:pb-12 bg-white overflow-hidden">
+        <HeroBackground />
+        <div className="relative z-10 max-w-container mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <RevealBounce>
             <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200 font-display text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-accent">
               <span className="w-1.5 h-1.5 rounded-full bg-brand-accent animate-pulse" />
