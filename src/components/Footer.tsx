@@ -22,62 +22,65 @@ interface PlatformBadge {
   icon: ReactNode;
 }
 
+const LOGO_SIZE_CLASS =
+  "w-[7.2vw] h-[7.2vw] min-w-[22px] min-h-[22px] max-w-[48px] max-h-[48px]";
+
 const PLATFORM_BADGES: PlatformBadge[] = [
   {
     label: "Meta Ads",
-    left: "6%",
-    rotate: "-7deg",
+    left: "5%",
+    rotate: "-10deg",
     delay: "0s",
-    icon: <MetaAds3D className="w-7 h-7 sm:w-11 sm:h-11" />,
+    icon: <MetaAds3D className={LOGO_SIZE_CLASS} />,
   },
   {
     label: "Google Ads",
-    left: "19%",
-    rotate: "6deg",
+    left: "17%",
+    rotate: "9deg",
     delay: "0.3s",
-    icon: <GoogleAds3D className="w-7 h-7 sm:w-10 sm:h-10" />,
+    icon: <GoogleAds3D className={LOGO_SIZE_CLASS} />,
   },
   {
     label: "Google",
-    left: "31%",
-    rotate: "-5deg",
+    left: "34%",
+    rotate: "-6deg",
     delay: "0.6s",
-    icon: <Google3D className="w-7 h-7 sm:w-10 sm:h-10" />,
+    icon: <Google3D className={LOGO_SIZE_CLASS} />,
   },
   {
     label: "YouTube",
-    left: "44%",
-    rotate: "4deg",
+    left: "47%",
+    rotate: "6deg",
     delay: "0.9s",
-    icon: <YouTube3D className="w-7 h-7 sm:w-11 sm:h-11" />,
+    icon: <YouTube3D className={LOGO_SIZE_CLASS} />,
   },
   {
     label: "TikTok",
-    left: "56%",
-    rotate: "-5deg",
+    left: "60%",
+    rotate: "-7deg",
     delay: "0.45s",
-    icon: <TikTok3D className="w-7 h-7 sm:w-10 sm:h-10" />,
+    icon: <TikTok3D className={LOGO_SIZE_CLASS} />,
   },
   {
     label: "Instagram",
-    left: "69%",
-    rotate: "5deg",
+    left: "77%",
+    rotate: "7deg",
     delay: "1.1s",
-    icon: <Instagram3D className="w-7 h-7 sm:w-10 sm:h-10" />,
+    icon: <Instagram3D className={LOGO_SIZE_CLASS} />,
   },
   {
     label: "Facebook",
-    left: "82%",
-    rotate: "-6deg",
+    left: "88%",
+    rotate: "-8deg",
     delay: "0.75s",
-    icon: <Facebook3D className="w-7 h-7 sm:w-10 sm:h-10" />,
+    icon: <Facebook3D className={LOGO_SIZE_CLASS} />,
   },
   {
     label: "Shopify",
-    left: "94%",
-    rotate: "6deg",
+    left: "96%",
+    rotate: "8deg",
     delay: "1.35s",
-    icon: <Shopify3D className="w-7 h-7 sm:w-10 sm:h-10" />,
+    icon: <Shopify3D className={LOGO_SIZE_CLASS} />,
   },
 ];
 
@@ -90,9 +93,9 @@ export function Footer() {
 
   return (
     <footer className="bg-white pt-3 sm:pt-4">
-      <div className="bg-gradient-to-b from-[#F4F8FF] to-white rounded-t-[28px] sm:rounded-t-[36px] overflow-hidden">
+      <div className="bg-gradient-to-b from-[#F4F8FF] to-[#F7FAFF] rounded-t-[28px] sm:rounded-t-[36px] overflow-hidden">
         {/* Top Columns */}
-        <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-6 sm:pb-8">
+        <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-4 sm:pb-6">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8">
             {/* Brand statement */}
             <div className="md:col-span-4 space-y-2.5">
@@ -200,36 +203,38 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Giant Display Wordmark + Borderless Floating 3D Logos */}
-        <div className="relative pt-6 sm:pt-9 pb-3 sm:pb-5 px-2 sm:px-6 overflow-hidden select-none">
-          <div className="relative max-w-5xl mx-auto h-9 sm:h-12 mb-1 sm:mb-2 z-10">
+        {/* Giant Display Wordmark with 3D Brand Logos Attached Along Top Edge */}
+        <div className="relative pt-9 sm:pt-14 pb-0 px-3 sm:px-6 overflow-hidden select-none text-center">
+          <div className="relative inline-block leading-[0.82] translate-y-[6%]">
             {PLATFORM_BADGES.map((badge) => (
               <span
                 key={badge.label}
                 title={badge.label}
                 style={{
                   left: badge.left,
-                  transform: `translateX(-50%) rotate(${badge.rotate})`,
+                  top: "-22%",
                   animationDelay: badge.delay,
                 }}
-                className="tc-float-3d absolute top-0 flex items-center justify-center"
+                className="tc-float-3d absolute z-10 flex items-center justify-center -translate-x-1/2"
               >
-                {badge.icon}
+                <span
+                  style={{ transform: `rotate(${badge.rotate})` }}
+                  className="inline-flex"
+                >
+                  {badge.icon}
+                </span>
               </span>
             ))}
-          </div>
 
-          {/* Full Unclipped Giant Wordmark */}
-          <div className="text-center leading-[0.95] tracking-[-0.045em] font-display font-black uppercase">
-            <span className="text-[13.5vw] sm:text-[13vw] lg:text-[148px] text-brand-ink whitespace-nowrap">
+            <span className="block tracking-[-0.045em] font-display font-black uppercase text-[13.5vw] sm:text-[13.2vw] lg:text-[152px] text-brand-ink whitespace-nowrap">
               FAIZAN <span className="text-brand-accent">ALI</span>
             </span>
           </div>
         </div>
       </div>
 
-      {/* Slim Copyright Bar */}
-      <div className="bg-[#F4F8FF] max-w-full px-4 sm:px-8 py-3">
+      {/* Slim Copyright Bar (tonal anchor right beneath wordmark) */}
+      <div className="bg-[#E8F0FB] max-w-full px-4 sm:px-8 py-3">
         <div className="max-w-container mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-brand-muted">
           <span>© Copyright 2026, {profile.name}. All rights reserved.</span>
           <div className="flex flex-wrap items-center justify-center gap-4">
