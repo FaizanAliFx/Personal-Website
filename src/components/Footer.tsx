@@ -201,8 +201,8 @@ export function Footer() {
         </div>
 
         {/* Giant Display Wordmark + Borderless Floating 3D Logos */}
-        <div className="relative pt-8 sm:pt-12 px-2 sm:px-6 overflow-hidden select-none">
-          <div className="relative max-w-5xl mx-auto h-9 sm:h-12 mb-[-14px] sm:mb-[-22px] z-10">
+        <div className="relative pt-6 sm:pt-9 pb-3 sm:pb-5 px-2 sm:px-6 overflow-hidden select-none">
+          <div className="relative max-w-5xl mx-auto h-9 sm:h-12 mb-1 sm:mb-2 z-10">
             {PLATFORM_BADGES.map((badge) => (
               <span
                 key={badge.label}
@@ -219,9 +219,9 @@ export function Footer() {
             ))}
           </div>
 
-          {/* Clipped Giant Wordmark */}
-          <div className="text-center leading-[0.76] tracking-[-0.055em] font-display font-black uppercase overflow-hidden translate-y-[14%]">
-            <span className="text-[14vw] sm:text-[13.5vw] lg:text-[148px] text-brand-ink whitespace-nowrap">
+          {/* Full Unclipped Giant Wordmark */}
+          <div className="text-center leading-[0.95] tracking-[-0.045em] font-display font-black uppercase">
+            <span className="text-[13.5vw] sm:text-[13vw] lg:text-[148px] text-brand-ink whitespace-nowrap">
               FAIZAN <span className="text-brand-accent">ALI</span>
             </span>
           </div>
