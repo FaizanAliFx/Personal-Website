@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { type ComponentType, useId } from "react";
 
 interface IconProps {
   className?: string;
@@ -137,14 +137,14 @@ const HERO_CHIPS = [
 export function PlatformBadgeChips({ className = "" }: { className?: string }) {
   return (
     <div
-      className={`flex flex-nowrap items-center justify-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar max-w-full ${className}`}
+      className={`flex flex-nowrap items-center justify-center gap-1.5 sm:gap-3 overflow-x-auto no-scrollbar max-w-full ${className}`}
     >
       {HERO_CHIPS.map(({ label, Icon }) => (
         <span
           key={label}
-          className="inline-flex items-center gap-1 sm:gap-2 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full bg-white shadow-[0_6px_18px_-10px_rgba(8,108,232,0.22)] font-display text-[9.5px] sm:text-[13px] font-semibold text-brand-ink whitespace-nowrap shrink-0 transition-transform duration-300 hover:-translate-y-0.5"
+          className="inline-flex items-center gap-1.5 sm:gap-2.5 px-2.5 sm:px-4.5 py-1.5 sm:py-2.5 rounded-full bg-white shadow-[0_8px_22px_-10px_rgba(8,108,232,0.24)] font-display text-[11px] sm:text-[15px] lg:text-base font-semibold text-brand-ink whitespace-nowrap shrink-0 transition-transform duration-300 hover:-translate-y-0.5"
         >
-          <Icon className="w-3.5 h-3.5 sm:w-5 sm:h-5 shrink-0" eager />
+          <Icon className="w-[18px] h-[18px] sm:w-6 sm:h-6 lg:w-7 lg:h-7 shrink-0" eager />
           <span>{label}</span>
         </span>
       ))}
@@ -152,33 +152,48 @@ export function PlatformBadgeChips({ className = "" }: { className?: string }) {
   );
 }
 
-const STRIP_PLATFORMS = [
+const COMBINED_TICKER: Array<{
+  label: string;
+  Icon?: ComponentType<{ className?: string; eager?: boolean }>;
+}> = [
   { label: "Meta Ads", Icon: MetaAds3D },
+  { label: "TikTok Ads", Icon: TikTok3D },
   { label: "Google Ads", Icon: GoogleAds3D },
-  { label: "Google", Icon: Google3D },
+  { label: "Snapchat Ads" },
   { label: "YouTube", Icon: YouTube3D },
-  { label: "TikTok", Icon: TikTok3D },
+  { label: "Creative Strategy" },
+  { label: "Google", Icon: Google3D },
+  { label: "Unit Economics" },
   { label: "Instagram", Icon: Instagram3D },
+  { label: "Funnel Mapping" },
   { label: "Facebook", Icon: Facebook3D },
+  { label: "ROAS & CAC Modeling" },
   { label: "Shopify", Icon: Shopify3D },
+  { label: "Hooks & Ad Angles" },
 ];
 
 export function PlatformStrip() {
-  const repeated = [...STRIP_PLATFORMS, ...STRIP_PLATFORMS];
+  const repeated = [...COMBINED_TICKER, ...COMBINED_TICKER];
   return (
     <section
-      aria-label="Advertising platforms"
-      className="bg-white py-2.5 sm:py-3 overflow-hidden"
+      aria-label="Advertising platforms and expertise"
+      className="bg-[#F5F9FF] py-3 sm:py-3.5 overflow-hidden"
     >
-      <div className="marquee-track flex items-center" style={{ animationDuration: "26s" }}>
+      <div className="marquee-track flex items-center" style={{ animationDuration: "38s" }}>
         {repeated.map(({ label, Icon }, idx) => (
-          <div
+          <span
             key={`${label}-${idx}`}
-            className="group inline-flex items-center gap-2 sm:gap-2.5 px-5 sm:px-8 shrink-0 text-brand-ink font-display font-semibold text-xs sm:text-sm tracking-tight"
+            className="group inline-flex items-center gap-2 sm:gap-2.5 shrink-0 font-display font-semibold text-xs sm:text-sm uppercase tracking-wide text-brand-ink px-3.5 sm:px-5"
           >
-            <Icon className="w-6 h-6 sm:w-7 sm:h-7 transition-transform duration-300 group-hover:scale-110" eager />
+            {Icon && (
+              <Icon
+                className="w-5 h-5 sm:w-6 sm:h-6 shrink-0 transition-transform duration-300 group-hover:scale-110"
+                eager
+              />
+            )}
             <span className="whitespace-nowrap">{label}</span>
-          </div>
+            <span className="text-brand-accent text-[10px] sm:text-xs ml-2 sm:ml-3">★</span>
+          </span>
         ))}
       </div>
     </section>

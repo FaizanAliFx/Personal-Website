@@ -11,7 +11,6 @@ import {
 } from "lucide-react";
 import {
   FEATURED_CASE_STUDIES,
-  MARQUEE_ITEMS,
   PROCESS_STEPS,
   WARRANTIES,
   type Review,
@@ -210,23 +209,8 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* OFFICIAL PLATFORM STRIP */}
+      {/* COMBINED PLATFORM & EXPERTISE MARQUEE */}
       <PlatformStrip />
-
-      {/* MARQUEE STRIP */}
-      <div className="bg-[#F5F9FF] py-2 overflow-hidden">
-        <div className="marquee-track">
-          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
-            <span
-              key={`${item}-${idx}`}
-              className="font-display font-semibold text-sm sm:text-base uppercase tracking-wide text-brand-ink inline-flex items-center gap-7 px-3.5"
-            >
-              {item}
-              <span className="text-brand-accent text-xs">★</span>
-            </span>
-          ))}
-        </div>
-      </div>
 
       {/* MEET THE FOUNDER */}
       <FounderSection />
