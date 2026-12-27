@@ -143,14 +143,14 @@ const HERO_CHIPS = [
 export function PlatformBadgeChips({ className = "" }: { className?: string }) {
   return (
     <div
-      className={`flex flex-nowrap items-center justify-center gap-1.5 sm:gap-3 overflow-x-auto no-scrollbar max-w-full ${className}`}
+      className={`grid grid-cols-2 gap-2.5 w-full max-w-[340px] mx-auto sm:flex sm:flex-nowrap sm:items-center sm:justify-center sm:gap-3 sm:w-auto sm:max-w-none ${className}`}
     >
       {HERO_CHIPS.map(({ label, Icon }) => (
         <span
           key={label}
-          className="inline-flex items-center gap-1.5 sm:gap-2.5 px-2.5 sm:px-4.5 py-1.5 sm:py-2.5 rounded-full bg-white shadow-[0_8px_22px_-10px_rgba(8,108,232,0.24)] font-display text-[11px] sm:text-[15px] lg:text-base font-semibold text-brand-ink whitespace-nowrap shrink-0 transition-transform duration-300 hover:-translate-y-0.5"
+          className="inline-flex items-center justify-center gap-2 sm:gap-2.5 px-3 sm:px-4.5 py-2 sm:py-2.5 rounded-full bg-white shadow-[0_8px_22px_-10px_rgba(8,108,232,0.24)] font-display text-[13px] sm:text-[15px] lg:text-base font-semibold text-brand-ink whitespace-nowrap shrink-0 transition-transform duration-300 hover:-translate-y-0.5"
         >
-          <Icon className="w-[18px] h-[18px] sm:w-6 sm:h-6 lg:w-7 lg:h-7 shrink-0" eager />
+          <Icon className="w-5 h-5 sm:w-6 sm:h-6 lg:w-7 lg:h-7 shrink-0" eager />
           <span>{label}</span>
         </span>
       ))}
@@ -185,11 +185,9 @@ const COMBINED_TICKER: Array<{
   { label: "YouTube Ads", Icon: YouTube3D },
   { label: "Creative Strategy", Icon: CreativeStrategyTickerIcon },
   { label: "Unit Economics", Icon: UnitEconomicsIcon },
-  { label: "Instagram", Icon: Instagram3D },
   { label: "Funnel Mapping", Icon: FunnelMappingIcon },
-  { label: "Facebook", Icon: Facebook3D },
   { label: "ROAS & CAC Modeling", Icon: RoasModelingIcon },
-  { label: "Shopify", Icon: Shopify3D },
+  { label: "Shopify CRO", Icon: Shopify3D },
   { label: "Hooks & Ad Angles", Icon: HooksAnglesIcon },
 ];
 
