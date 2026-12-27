@@ -49,6 +49,7 @@ export function FounderSection() {
                   alt={profile.name}
                   loading="lazy"
                   decoding="async"
+                  fetchPriority="low"
                   className="w-full h-auto object-contain drop-shadow-[0_18px_30px_rgba(8,108,232,0.18)] transition-transform duration-500 group-hover:scale-[1.02]"
                 />
 

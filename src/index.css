@@ -143,7 +143,22 @@ video {
 
 .reveal-bounce.is-in {
   opacity: 1;
-  transform: translateZ(0) scale(1);
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.scroll-scale-item {
+  opacity: 0.01;
+  transform: translate3d(0, 18px, 0) scale(0.985);
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.scroll-scale-item.is-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  will-change: auto;
 }
 
 @keyframes floatBounce {
@@ -408,7 +423,8 @@ video {
   html {
     scroll-behavior: auto;
   }
-  .reveal-bounce {
+  .reveal-bounce,
+  .scroll-scale-item {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
@@ -783,6 +799,7 @@ video {
 }
 
 /* Defer off-screen rendering for ultra-fast initial paint on mobile & 3G/4G devices */
+#connected-flow,
 #portfolio,
 #case-studies,
 #reviews,
@@ -791,7 +808,7 @@ video {
 #meeting,
 #faqs {
   content-visibility: auto;
-  contain-intrinsic-size: auto 520px;
+  contain-intrinsic-size: auto 480px;
 }
 
 /* Keep marquees and floating elements on dedicated GPU layers for 60fps smoothness */

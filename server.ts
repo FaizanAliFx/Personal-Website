@@ -2,6 +2,7 @@ import "dotenv/config";
 import express from "express";
 import fs from "fs";
 import path from "path";
+import zlib from "zlib";
 import { fileURLToPath } from "url";
 import { GoogleGenAI } from "@google/genai";
 
@@ -152,6 +153,42 @@ function parseJsonSafe<T>(raw: string | undefined, fallback: T): T {
 
 async function startServer() {
   const app = express();
+  app.disable("x-powered-by");
+  app.use((req, res, next) => {
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    const accept = String(req.headers["accept-encoding"] || "");
+    const shouldCompress =
+      req.method === "GET" &&
+      !req.path.startsWith("/api/") &&
+      (accept.includes("br") || accept.includes("gzip"));
+    if (!shouldCompress) {
+      next();
+      return;
+    }
+    const origSend = res.send.bind(res);
+    res.send = (body: unknown) => {
+      const contentType = String(res.getHeader("Content-Type") || "");
+      const compressible =
+        typeof body === "string" ||
+        (Buffer.isBuffer(body) &&
+          /^(text\/|application\/(javascript|json|xml)|image\/svg\+xml)/i.test(contentType));
+      if (!compressible || res.headersSent || res.getHeader("Content-Encoding")) {
+        return origSend(body);
+      }
+      const raw = Buffer.isBuffer(body) ? body : Buffer.from(body, "utf8");
+      if (raw.length < 1024) return origSend(body);
+      res.setHeader("Vary", "Accept-Encoding");
+      if (accept.includes("br")) {
+        res.setHeader("Content-Encoding", "br");
+        res.removeHeader("Content-Length");
+        return origSend(zlib.brotliCompressSync(raw, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 5 } }));
+      }
+      res.setHeader("Content-Encoding", "gzip");
+      res.removeHeader("Content-Length");
+      return origSend(zlib.gzipSync(raw, { level: 6 }));
+    };
+    next();
+  });
   app.use(express.json({ limit: "1mb" }));
 
   // 1. AI Ad Account Audit
@@ -459,6 +496,8 @@ async function startServer() {
               res.setHeader("Cache-Control", "no-cache");
             } else if (filePath.includes(`${path.sep}assets${path.sep}`)) {
               res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+            } else if (filePath.includes(`${path.sep}images${path.sep}`)) {
+              res.setHeader("Cache-Control", "public, max-age=604800, stale-while-revalidate=86400");
             }
           },
         })

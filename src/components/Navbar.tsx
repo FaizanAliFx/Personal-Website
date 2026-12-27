@@ -3,6 +3,17 @@ import { Menu, X } from "lucide-react";
 import { NAV_LINKS } from "@/src/data/siteData";
 import { Link, usePathname } from "@/src/lib/router";
 
+const prefetchedRoutes = new Set<string>();
+function prefetchRoute(href: string) {
+  if (prefetchedRoutes.has(href)) return;
+  prefetchedRoutes.add(href);
+  if (href === "/portfolio") import("@/src/pages/PortfolioPage").catch(() => {});
+  else if (href === "/case-studies") import("@/src/pages/CaseStudiesPage").catch(() => {});
+  else if (href === "/certificates") import("@/src/pages/CertificatesPage").catch(() => {});
+  else if (href === "/about") import("@/src/pages/AboutPage").catch(() => {});
+  else if (href === "/contact") import("@/src/pages/ContactPage").catch(() => {});
+}
+
 export function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -50,6 +61,8 @@ export function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  onMouseEnter={() => prefetchRoute(item.href)}
+                  onTouchStart={() => prefetchRoute(item.href)}
                   className={`relative py-1.5 whitespace-nowrap font-display text-[12px] xl:text-[13px] font-semibold uppercase tracking-wider transition-colors ${
                     active
                       ? "text-brand-accent"
@@ -70,6 +83,8 @@ export function Navbar() {
           <div className="flex items-center gap-2 shrink-0">
             <Link
               href="/contact"
+              onMouseEnter={() => prefetchRoute("/contact")}
+              onTouchStart={() => prefetchRoute("/contact")}
               className="hidden sm:inline-flex items-center justify-center px-4 xl:px-5 py-2 rounded-full btn-personal-primary font-display text-xs font-semibold uppercase tracking-wider whitespace-nowrap"
             >
               Get In Touch

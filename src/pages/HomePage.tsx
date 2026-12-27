@@ -25,7 +25,7 @@ import {
 } from "@/src/components/AnimatedIcons";
 import { HeroBackground } from "@/src/components/HeroBackground";
 import { MediaGuard } from "@/src/components/MediaGuard";
-import { RevealBounce, ScrollScale } from "@/src/components/Motion";
+import { LazySection, RevealBounce, ScrollScale } from "@/src/components/Motion";
 import { PlatformBadgeChips, PlatformStrip } from "@/src/components/PlatformIcons";
 import { FounderSection } from "@/src/components/FounderSection";
 import { FaqSection } from "@/src/components/FaqSection";
@@ -37,10 +37,10 @@ const ASSET_3D_ROCKET = "/src/assets/images/hero_rocket_scale_1798372714010.jpg"
 const ASSET_3D_MEGAPHONE = "/src/assets/images/process_megaphone_ads_1798372713417.jpg";
 
 const PROCESS_3D_ICONS = [
-  { src: "/images/process-3d/integration.png", alt: "Flexible Integration", altAnim: false, delay: "0s" },
-  { src: "/images/process-3d/protection.png", alt: "Advanced Protection", altAnim: true, delay: "0.4s" },
-  { src: "/images/process-3d/audience.png", alt: "Audience Enhancement", altAnim: true, delay: "0.8s" },
-  { src: "/images/process-3d/transparency.png", alt: "Full Transparency", altAnim: false, delay: "1.2s" },
+  { src: "/images/process-3d/integration.webp", alt: "Flexible Integration", altAnim: false, delay: "0s" },
+  { src: "/images/process-3d/protection.webp", alt: "Advanced Protection", altAnim: true, delay: "0.4s" },
+  { src: "/images/process-3d/audience.webp", alt: "Audience Enhancement", altAnim: true, delay: "0.8s" },
+  { src: "/images/process-3d/transparency.webp", alt: "Full Transparency", altAnim: false, delay: "1.2s" },
 ];
 
 const HERO_FEATURES = [
@@ -215,10 +215,13 @@ export function HomePage() {
       <PlatformStrip />
 
       {/* MEET THE FOUNDER */}
-      <FounderSection />
+      <LazySection minHeight={480}>
+        <FounderSection />
+      </LazySection>
 
       {/* CONNECTED FLOW */}
-      <section className="py-5 sm:py-7">
+      <LazySection id="connected-flow" minHeight={340}>
+        <section className="py-5 sm:py-7">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollScale>
             <div className="text-center max-w-2xl mx-auto mb-6">
@@ -259,6 +262,8 @@ export function HomePage() {
                     alt=""
                     aria-hidden="true"
                     loading="lazy"
+                    decoding="async"
+                    fetchPriority="low"
                     className="absolute -right-2 -bottom-2 w-12 h-12 sm:w-20 sm:h-20 object-contain mix-blend-multiply opacity-85 sm:opacity-90 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6 pointer-events-none select-none"
                   />
                 </Link>
@@ -267,10 +272,12 @@ export function HomePage() {
           </ScrollScale>
         </div>
       </section>
+      </LazySection>
 
       {/* BRAND PORTFOLIO MARQUEE */}
+      <LazySection id="portfolio" minHeight={380}>
       <ScrollScale>
-        <section id="portfolio" className="py-5 sm:py-7">
+        <section className="py-5 sm:py-7">
           <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
             <RevealBounce className="text-center max-w-2xl mx-auto mb-6">
               <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 font-display text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-accent">
@@ -295,6 +302,7 @@ export function HomePage() {
                         alt={brand.name}
                         loading="lazy"
                         decoding="async"
+                        fetchPriority="low"
                         referrerPolicy="no-referrer"
                         className="w-full h-full object-cover"
                       />
@@ -327,10 +335,12 @@ export function HomePage() {
           </div>
         </section>
       </ScrollScale>
+      </LazySection>
 
       {/* CASE STUDIES MARQUEE */}
+      <LazySection id="case-studies" minHeight={400}>
       <ScrollScale>
-        <section id="case-studies" className="py-5 sm:py-7">
+        <section className="py-5 sm:py-7">
           <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
             <RevealBounce className="text-center max-w-2xl mx-auto mb-6">
               <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 font-display text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-accent">
@@ -374,6 +384,7 @@ export function HomePage() {
                         alt={cs.title}
                         loading="lazy"
                         decoding="async"
+                        fetchPriority="low"
                         referrerPolicy="no-referrer"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
@@ -395,10 +406,12 @@ export function HomePage() {
           </div>
         </section>
       </ScrollScale>
+      </LazySection>
 
       {/* CLIENT REVIEWS */}
+      <LazySection id="reviews" minHeight={440}>
       <ScrollScale>
-        <section id="reviews" className="py-4 sm:py-6 bg-[#F5F9FF]/70">
+        <section className="py-4 sm:py-6 bg-[#F5F9FF]/70">
           <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
             <RevealBounce className="text-center max-w-2xl mx-auto">
               <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 font-display text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-accent">
@@ -512,10 +525,12 @@ export function HomePage() {
           </div>
         </section>
       </ScrollScale>
+      </LazySection>
 
       {/* PROCESS */}
+      <LazySection id="trust-process" minHeight={460}>
       <ScrollScale>
-        <section id="trust-process" className="py-5 sm:py-7">
+        <section className="py-5 sm:py-7">
           <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
             <RevealBounce className="text-center max-w-2xl mx-auto mb-6">
               <h2 className="font-display font-extrabold uppercase text-2xl sm:text-4xl text-brand-ink">
@@ -555,6 +570,7 @@ export function HomePage() {
                             alt={icon.alt}
                             loading="lazy"
                             decoding="async"
+                            fetchPriority="low"
                             className="w-16 h-16 sm:w-[74px] sm:h-[74px] md:w-20 md:h-20 object-contain drop-shadow-[0_14px_22px_rgba(8,108,232,0.22)] select-none"
                           />
                         </div>
@@ -613,6 +629,7 @@ export function HomePage() {
                             alt={icon.alt}
                             loading="lazy"
                             decoding="async"
+                            fetchPriority="low"
                             className="w-16 h-16 sm:w-[74px] sm:h-[74px] md:w-20 md:h-20 object-contain drop-shadow-[0_14px_22px_rgba(8,108,232,0.22)] select-none"
                           />
                         </div>
@@ -634,20 +651,26 @@ export function HomePage() {
           </div>
         </section>
       </ScrollScale>
+      </LazySection>
 
       {/* MEETING CONSULTATION */}
+      <LazySection id="meeting" minHeight={480}>
       <ScrollScale>
-        <section id="meeting" className="py-5 sm:py-8 bg-white">
+        <section className="py-5 sm:py-8 bg-white">
           <div className="max-w-container mx-auto px-3 sm:px-6 lg:px-8">
             <MeetingScheduler />
           </div>
         </section>
       </ScrollScale>
+      </LazySection>
 
       {/* FAQ */}
-      <FaqSection />
+      <LazySection minHeight={360}>
+        <FaqSection />
+      </LazySection>
 
       {/* WARRANTIES */}
+      <LazySection minHeight={190}>
       <ScrollScale>
         <section className="py-5 sm:py-7 bg-white">
           <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
@@ -677,6 +700,7 @@ export function HomePage() {
           </div>
         </section>
       </ScrollScale>
+      </LazySection>
 
       {/* VIDEO MODAL */}
       {activeVideo && (

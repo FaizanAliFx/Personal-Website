@@ -26,7 +26,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       "Shopify",
       "Streetwear"
     ],
-    "image": "/images/case-studies/cs-1.png",
+    "image": "/images/case-studies/cs-1.webp",
     "summary": "Hastamuerte generated $1,928,190.59 in total sales with 24,035 orders across 1,096,505 sessions (1.39% CR, $70.63 AOV) from Jan 1 – Sep 12, 2024.",
     "metrics": [
       {
@@ -51,7 +51,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       "Multi-Product",
       "1,159 Ads"
     ],
-    "image": "/images/case-studies/cs-2.png",
+    "image": "/images/case-studies/cs-2.webp",
     "summary": "Generated $85,543.55 in purchase conversion value with $23,919.96 ad spend across 1,159 active ads (Aug 1 – 31, 2024), driving 1,507 purchases.",
     "metrics": [
       {
@@ -76,7 +76,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       "Profit Scale",
       "1,431 Ads"
     ],
-    "image": "/images/case-studies/cs-3.png",
+    "image": "/images/case-studies/cs-3.webp",
     "summary": "Generated $111,094.31 in purchase conversion value with $26,933.39 ad spend across 1,431 active ads (Aug 1 – 31, 2024), delivering 1,821 purchases.",
     "metrics": [
       {
@@ -101,7 +101,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       "Meta Ads",
       "DTC Brand"
     ],
-    "image": "/images/case-studies/cs-4.png",
+    "image": "/images/case-studies/cs-4.webp",
     "summary": "Sweetapolita generated $404,038.45 with 4,418 orders, achieving 1.98% conversion rate ($87.48 AOV) across 212,392 sessions (Jan 1 – Sep 1, 2024).",
     "metrics": [
       {
@@ -126,7 +126,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       "Q4 Scaling",
       "DTC"
     ],
-    "image": "/images/case-studies/cs-5.png",
+    "image": "/images/case-studies/cs-5.webp",
     "summary": "Delivered $168,327.29 in total sales with 2,827 orders across 164,457 sessions (1.23% CR, $52.41 AOV) during Oct 1 – Dec 28, 2023.",
     "metrics": [
       {
@@ -151,7 +151,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       "Stories",
       "Creative"
     ],
-    "image": "/images/case-studies/cs-6.png",
+    "image": "/images/case-studies/cs-6.webp",
     "summary": "Threat Llama launched multi-creative ad campaigns across Facebook & Instagram Stories during Q4 2023 for high audience engagement.",
     "metrics": [
       {
@@ -176,7 +176,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       "790 Ads",
       "Q4 Scale"
     ],
-    "image": "/images/case-studies/cs-7.png",
+    "image": "/images/case-studies/cs-7.webp",
     "summary": "Generated $64,506.36 with $11,078.82 ad spend across 790 ads during Oct 1 – Dec 31, 2023, driving 834 purchases at 5.82 ROAS.",
     "metrics": [
       {
@@ -201,7 +201,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       "71 Campaigns",
       "High ROAS"
     ],
-    "image": "/images/case-studies/cs-8.png",
+    "image": "/images/case-studies/cs-8.webp",
     "summary": "Achieved $136,857.74 in revenue with $21,096.24 ad spend across 71 campaigns (Oct 1 – Dec 31, 2023), securing 1,772 purchases at 6.49 ROAS.",
     "metrics": [
       {
@@ -226,7 +226,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       "UK Market",
       "47.6M Reach"
     ],
-    "image": "/images/case-studies/cs-9.png",
+    "image": "/images/case-studies/cs-9.webp",
     "summary": "Delivered £2,204,453.63 with £342,464.40 ad spend, reaching 47,660,522 people (Jan 1 – Jul 31, 2023) and generating 43,851 purchases at 6.44 ROAS.",
     "metrics": [
       {
@@ -251,7 +251,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       "High Scale",
       "110.9M Reach"
     ],
-    "image": "/images/case-studies/cs-10.png",
+    "image": "/images/case-studies/cs-10.webp",
     "summary": "Generated £6,276,202.80 with £819,357.83 ad spend, achieving 110,946,137 reach (Aug 1 – Dec 31, 2023) and 122,065 purchases at 7.66 ROAS.",
     "metrics": [
       {
@@ -276,7 +276,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       "113.1M Reach",
       "Scale"
     ],
-    "image": "/images/case-studies/cs-11.png",
+    "image": "/images/case-studies/cs-11.webp",
     "summary": "Achieved £3,074,102.72 in revenue with £895,959.60 ad spend, reaching 113,137,796 users (May 1 – Aug 10, 2024) and driving 71,478 purchases at 3.43 ROAS.",
     "metrics": [
       {
@@ -301,7 +301,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       "High AOV",
       "Global"
     ],
-    "image": "/images/case-studies/cs-12.png",
+    "image": "/images/case-studies/cs-12.webp",
     "summary": "Backgammon Galaxy generated $410,825.91 with 2,537 orders across 157,055 sessions (1.45% CR, $159.55 AOV) from Sep 1, 2023 – Apr 30, 2024.",
     "metrics": [
       {
@@ -326,7 +326,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       "2024 Growth",
       "High AOV"
     ],
-    "image": "/images/case-studies/cs-13.png",
+    "image": "/images/case-studies/cs-13.webp",
     "summary": "Backgammon Galaxy delivered $277,286.66 in 2024 with 1,733 orders across 134,914 sessions (1.13% CR, $158.12 AOV) from Jan 1 – Aug 9, 2024.",
     "metrics": [
       {
@@ -351,7 +351,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       "Retention",
       "UK Brand"
     ],
-    "image": "/images/case-studies/cs-14.png",
+    "image": "/images/case-studies/cs-14.webp",
     "summary": "The Moss Way generated £15,000+ in attributed email revenue across 15+ targeted email campaigns during Jun – Jul 2024.",
     "metrics": [
       {
@@ -376,7 +376,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       "39.38% Attributed",
       "LTV"
     ],
-    "image": "/images/case-studies/cs-15.png",
+    "image": "/images/case-studies/cs-15.webp",
     "summary": "The Moss Way reached £184,647.48 total revenue with £72,717.94 attributed to email (39.38% of total revenue) during Feb 5 – Aug 3, 2024.",
     "metrics": [
       {

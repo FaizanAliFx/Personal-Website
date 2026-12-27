@@ -20,13 +20,12 @@ export function RevealBounce({
     }
     const observer = new IntersectionObserver(
       (entries) => {
-        const [entry] = entries;
-        if (entry.isIntersecting) {
+        if (entries[0]?.isIntersecting) {
           setVisible(true);
-          observer.unobserve(el);
+          observer.disconnect();
         }
       },
-      { threshold: 0.06, rootMargin: "0px 0px -16px 0px" }
+      { threshold: 0.04, rootMargin: "0px 0px -10px 0px" }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -43,6 +42,10 @@ export function RevealBounce({
   );
 }
 
+/**
+ * Pure GPU IntersectionObserver scroll reveal — zero scroll listeners,
+ * zero getBoundingClientRect() layout thrashing, silky 60fps on 3G/4G phones.
+ */
 export function ScrollScale({
   children,
   className = "",
@@ -51,67 +54,83 @@ export function ScrollScale({
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement | null>(null);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
-    if (
-      !el ||
-      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
-    ) {
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setVisible(true);
       return;
     }
-    let raf: number | null = null;
-    let inView = false;
-
-    const update = () => {
-      if (!el) {
-        raf = null;
-        return;
-      }
-      const rect = el.getBoundingClientRect();
-      const vh = window.innerHeight || 800;
-      const start = 0.94 * vh;
-      const progress = Math.min(Math.max((start - rect.top) / Math.max(start - 0.42 * vh, 1), 0), 1);
-      el.style.transform = `translate3d(0, ${((1 - progress) * 24).toFixed(1)}px, 0) scale(${(
-        0.965 +
-        0.035 * progress
-      ).toFixed(4)})`;
-      el.style.opacity = (0.4 + 0.6 * progress).toFixed(3);
-      raf = null;
-    };
-
-    const schedule = () => {
-      if (inView && raf === null) {
-        raf = window.requestAnimationFrame(update);
-      }
-    };
-
     const observer = new IntersectionObserver(
       (entries) => {
-        const [entry] = entries;
-        inView = entry.isIntersecting;
-        if (inView && raf === null) {
-          raf = window.requestAnimationFrame(update);
+        if (entries[0]?.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
         }
       },
-      { rootMargin: "100px 0px 100px 0px", threshold: 0 }
+      { threshold: 0.02, rootMargin: "60px 0px 0px 0px" }
     );
-
     observer.observe(el);
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule, { passive: true });
-
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      if (raf !== null) window.cancelAnimationFrame(raf);
-    };
+    return () => observer.disconnect();
   }, []);
 
   return (
-    <div ref={ref} className={`will-change-transform ${className}`}>
+    <div ref={ref} className={`scroll-scale-item ${visible ? "is-in" : ""} ${className}`}>
       {children}
+    </div>
+  );
+}
+
+/**
+ * Defers mounting heavy below-the-fold sections & their images until the user
+ * scrolls close (rootMargin 420px), slashing initial DOM work & 3G/4G bandwidth.
+ */
+export function LazySection({
+  children,
+  minHeight = 280,
+  id,
+  className = "",
+}: {
+  children: React.ReactNode;
+  minHeight?: number;
+  id?: string;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [mounted, setMounted] = useState(() => {
+    if (typeof window === "undefined") return true;
+    return typeof IntersectionObserver === "undefined";
+  });
+
+  useEffect(() => {
+    if (mounted) return;
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setMounted(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setMounted(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "420px 0px", threshold: 0.01 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [mounted]);
+
+  return (
+    <div
+      ref={ref}
+      id={id}
+      className={className}
+      style={mounted ? undefined : { minHeight }}
+    >
+      {mounted ? children : null}
     </div>
   );
 }

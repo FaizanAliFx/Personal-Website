@@ -33,7 +33,8 @@ function Logo3DImage({
       src={src}
       alt={alt}
       loading={eager ? "eager" : "lazy"}
-      decoding={eager ? "sync" : "async"}
+      decoding="async"
+      fetchPriority={eager ? "high" : "low"}
       className={`${className} object-contain select-none pointer-events-none shrink-0 drop-shadow-[0_6px_12px_rgba(8,108,232,0.18)]`}
     />
   );
