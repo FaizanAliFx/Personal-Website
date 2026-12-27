@@ -17,9 +17,8 @@ export function FounderSection() {
 
           <div className="relative z-10 px-4 sm:px-8 pt-7 sm:pt-9 pb-6 sm:pb-7 text-center">
             <RevealBounce>
-              <h2 className="font-display font-black tracking-tight text-3xl sm:text-5xl lg:text-[54px] leading-[0.98] text-brand-ink">
-                Meet the
-                <span className="block text-brand-accent">strategist</span>
+              <h2 className="font-display font-black tracking-tight text-[clamp(1.65rem,7.2vw,3.5rem)] leading-[1.05] text-brand-ink whitespace-nowrap">
+                Meet the <span className="text-brand-accent">strategist</span>
               </h2>
 
               <div className="mt-3 max-w-md mx-auto space-y-0.5">

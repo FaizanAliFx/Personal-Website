@@ -38,6 +38,13 @@ const ASSET_3D_TARGET = "/src/assets/images/hero_target_roas_1798372715525.jpg";
 const ASSET_3D_ROCKET = "/src/assets/images/hero_rocket_scale_1798372714010.jpg";
 const ASSET_3D_MEGAPHONE = "/src/assets/images/process_megaphone_ads_1798372713417.jpg";
 
+const PROCESS_3D_ICONS = [
+  { src: "/images/process-3d/integration.png", alt: "Flexible Integration", altAnim: false, delay: "0s" },
+  { src: "/images/process-3d/protection.png", alt: "Advanced Protection", altAnim: true, delay: "0.4s" },
+  { src: "/images/process-3d/audience.png", alt: "Audience Enhancement", altAnim: true, delay: "0.8s" },
+  { src: "/images/process-3d/transparency.png", alt: "Full Transparency", altAnim: false, delay: "1.2s" },
+];
+
 const HERO_FEATURES = [
   {
     Icon: SpinIcon,
@@ -527,40 +534,106 @@ export function HomePage() {
             <div className="relative max-w-4xl mx-auto glass-card rounded-3xl p-5 sm:p-8 bg-intrax-grid overflow-hidden">
               <div className="tc-halftone absolute -left-2 -top-2 w-32 h-32 opacity-40 pointer-events-none" />
               <div className="tc-halftone absolute -right-2 -bottom-2 w-32 h-32 opacity-40 pointer-events-none" />
-              <img
-                src={ASSET_3D_MEGAPHONE}
-                alt=""
-                aria-hidden="true"
-                loading="lazy"
-                className="hidden sm:block absolute -right-6 -top-6 w-28 h-28 object-contain mix-blend-multiply opacity-25 pointer-events-none select-none tc-float-3d"
-              />
-              <div className="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-16 h-16 rotate-45 rounded-2xl bg-white border-2 border-brand-accent shadow-[0_14px_30px_-8px_rgba(8,108,232,0.4)] items-center justify-center mg-icon-bob">
-                <span className="absolute inset-0 rounded-2xl border border-brand-accent tc-ping-ring pointer-events-none" />
-                <span className="-rotate-45 font-display font-bold text-lg text-brand-ink">
-                  F<span className="text-blue-gradient">A</span>
-                </span>
-              </div>
 
-              <div className="grid grid-cols-2 gap-4 sm:gap-6 md:gap-10">
-                {PROCESS_STEPS.map((item, idx) => (
-                  <RevealBounce key={item.step} delayMs={idx * 70}>
-                    <div
-                      className={`${
-                        idx % 2 === 0 ? "md:text-right md:pr-6" : "md:text-left md:pl-6"
-                      } space-y-1`}
-                    >
-                      <span className="font-display text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest text-brand-accent">
-                        {item.step}
+              {/* Mobile & Desktop Process Layout with Center Animated FA Badge */}
+              <div className="relative grid grid-cols-2 gap-x-4 gap-y-5 sm:gap-x-8 sm:gap-y-7 md:gap-x-24 md:gap-y-12 items-start">
+                {PROCESS_STEPS.slice(0, 2).map((item, idx) => {
+                  const icon = PROCESS_3D_ICONS[idx];
+                  const isLeft = idx === 0;
+                  return (
+                    <RevealBounce key={item.step} delayMs={idx * 70}>
+                      <div
+                        className={`flex flex-col items-center text-center ${
+                          isLeft
+                            ? "md:items-end md:text-right md:pr-6"
+                            : "md:items-start md:text-left md:pl-6"
+                        } gap-1.5 sm:gap-2`}
+                      >
+                        <div
+                          className={`${
+                            icon.altAnim ? "tc-float-3d-alt" : "tc-float-3d"
+                          } mb-0.5 flex items-center justify-center`}
+                          style={{ animationDelay: icon.delay }}
+                        >
+                          <img
+                            src={icon.src}
+                            alt={icon.alt}
+                            loading="lazy"
+                            decoding="async"
+                            className="w-16 h-16 sm:w-[74px] sm:h-[74px] md:w-20 md:h-20 object-contain drop-shadow-[0_14px_22px_rgba(8,108,232,0.22)] select-none"
+                          />
+                        </div>
+                        <span className="font-display text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest text-brand-accent">
+                          {item.step}
+                        </span>
+                        <h3 className="font-display font-semibold text-sm sm:text-lg text-brand-ink leading-snug">
+                          {item.title}
+                        </h3>
+                        <p className="text-[11px] sm:text-sm text-brand-body leading-relaxed">
+                          {item.desc}
+                        </p>
+                      </div>
+                    </RevealBounce>
+                  );
+                })}
+
+                {/* Center Animated FA Badge — inline between rows on mobile, dead-center on desktop */}
+                <div className="col-span-2 flex justify-center py-1 md:py-0 md:col-span-1 md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 z-10 pointer-events-none">
+                  <div className="relative w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center">
+                    <span className="absolute inset-0 rounded-full border border-dashed border-brand-accent/45 animate-spin-slow" />
+                    <span className="relative w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-2xl bg-white border-2 border-brand-accent flex items-center justify-center fa-badge-pulse">
+                      <span className="absolute inset-0 rounded-2xl border border-brand-accent/70 tc-ping-ring" />
+                      <span
+                        className="absolute inset-0 rounded-2xl border border-sky-400/60 tc-ping-ring"
+                        style={{ animationDelay: "0.95s" }}
+                      />
+                      <span className="-rotate-45 font-display font-black text-xl sm:text-2xl tracking-tight text-brand-ink">
+                        F<span className="text-blue-gradient">A</span>
                       </span>
-                      <h3 className="font-display font-semibold text-sm sm:text-lg text-brand-ink leading-snug">
-                        {item.title}
-                      </h3>
-                      <p className="text-[11px] sm:text-sm text-brand-body leading-relaxed">
-                        {item.desc}
-                      </p>
-                    </div>
-                  </RevealBounce>
-                ))}
+                    </span>
+                  </div>
+                </div>
+
+                {PROCESS_STEPS.slice(2, 4).map((item, offset) => {
+                  const idx = offset + 2;
+                  const icon = PROCESS_3D_ICONS[idx];
+                  const isLeft = idx === 2;
+                  return (
+                    <RevealBounce key={item.step} delayMs={idx * 70}>
+                      <div
+                        className={`flex flex-col items-center text-center ${
+                          isLeft
+                            ? "md:items-end md:text-right md:pr-6"
+                            : "md:items-start md:text-left md:pl-6"
+                        } gap-1.5 sm:gap-2`}
+                      >
+                        <div
+                          className={`${
+                            icon.altAnim ? "tc-float-3d-alt" : "tc-float-3d"
+                          } mb-0.5 flex items-center justify-center`}
+                          style={{ animationDelay: icon.delay }}
+                        >
+                          <img
+                            src={icon.src}
+                            alt={icon.alt}
+                            loading="lazy"
+                            decoding="async"
+                            className="w-16 h-16 sm:w-[74px] sm:h-[74px] md:w-20 md:h-20 object-contain drop-shadow-[0_14px_22px_rgba(8,108,232,0.22)] select-none"
+                          />
+                        </div>
+                        <span className="font-display text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest text-brand-accent">
+                          {item.step}
+                        </span>
+                        <h3 className="font-display font-semibold text-sm sm:text-lg text-brand-ink leading-snug">
+                          {item.title}
+                        </h3>
+                        <p className="text-[11px] sm:text-sm text-brand-body leading-relaxed">
+                          {item.desc}
+                        </p>
+                      </div>
+                    </RevealBounce>
+                  );
+                })}
               </div>
             </div>
           </div>

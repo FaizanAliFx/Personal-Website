@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Instagram, Linkedin, Mail, MessageCircle } from "lucide-react";
 import { NAV_LINKS } from "@/src/data/siteData";
 import { useCms } from "@/src/lib/cmsStore";
 import { Link } from "@/src/lib/router";
@@ -24,7 +24,7 @@ interface PlatformBadge {
 }
 
 const LOGO_SIZE_CLASS =
-  "w-[6.6vw] h-[6.6vw] min-w-[20px] min-h-[20px] max-w-[46px] max-h-[46px]";
+  "w-[6.4vw] h-[6.4vw] min-w-[22px] min-h-[22px] max-w-[78px] max-h-[78px]";
 
 const PLATFORM_BADGES: PlatformBadge[] = [
   {
@@ -134,45 +134,45 @@ export function Footer() {
               </div>
             </div>
 
-            {/* Tools & Explore */}
+            {/* Socials & Contact */}
             <div className="md:col-span-3 space-y-2.5">
               <p className="font-display text-xs font-bold text-brand-accent uppercase tracking-wider">
-                Explore &amp; Tools
+                Socials &amp; Contact
               </p>
-              <div className="flex flex-col gap-1.5 text-sm text-brand-body">
-                <Link
-                  href="/ai-tools"
-                  className="hover:text-brand-accent transition-colors w-fit"
+              <div className="flex flex-col gap-2 text-sm text-brand-body">
+                <a
+                  href={profile.whatsapp}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 hover:text-brand-accent transition-colors w-fit"
                 >
-                  AI Growth Lab
-                </Link>
-                <Link
-                  href="/workspace"
-                  className="hover:text-brand-accent transition-colors w-fit"
+                  <MessageCircle className="w-4 h-4 text-brand-accent shrink-0" />
+                  <span>WhatsApp · {profile.phone}</span>
+                </a>
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="inline-flex items-center gap-2 hover:text-brand-accent transition-colors w-fit break-all"
                 >
-                  Google Workspace Hub
-                </Link>
-                <Link
-                  href="/workspace?tab=gmail"
-                  className="hover:text-brand-accent transition-colors w-fit"
-                >
-                  Gmail Inbox
-                </Link>
+                  <Mail className="w-4 h-4 text-brand-accent shrink-0" />
+                  <span>{profile.email}</span>
+                </a>
                 <a
                   href={profile.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  className="hover:text-brand-accent transition-colors w-fit"
+                  className="inline-flex items-center gap-2 hover:text-brand-accent transition-colors w-fit"
                 >
-                  LinkedIn /in/faizanalifx
+                  <Linkedin className="w-4 h-4 text-brand-accent shrink-0" />
+                  <span>LinkedIn /in/faizanalifx</span>
                 </a>
                 <a
                   href={profile.instagram}
                   target="_blank"
                   rel="noreferrer"
-                  className="hover:text-brand-accent transition-colors w-fit"
+                  className="inline-flex items-center gap-2 hover:text-brand-accent transition-colors w-fit"
                 >
-                  Instagram @faizanalifx
+                  <Instagram className="w-4 h-4 text-brand-accent shrink-0" />
+                  <span>Instagram @faizanalifx</span>
                 </a>
               </div>
             </div>
@@ -211,9 +211,9 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Giant Display Wordmark with 3D Brand Logos Attached Along Top Edge */}
-        <div className="relative pt-9 sm:pt-14 pb-0 px-3 sm:px-6 overflow-hidden select-none text-center">
-          <div className="relative inline-block leading-[0.82] translate-y-[6%]">
+        {/* Giant Full-Bleed Display Wordmark with 3D Brand Logos Attached Along Top Edge */}
+        <div className="relative pt-[6.5vw] pb-0 px-0 overflow-hidden select-none text-center w-full">
+          <div className="relative w-full leading-[0.8] translate-y-[6%]">
             {PLATFORM_BADGES.map((badge) => (
               <span
                 key={badge.label}
@@ -234,7 +234,7 @@ export function Footer() {
               </span>
             ))}
 
-            <span className="block tracking-[-0.045em] font-display font-black uppercase text-[13.5vw] sm:text-[13.2vw] lg:text-[152px] text-brand-ink whitespace-nowrap">
+            <span className="block w-full tracking-[-0.04em] font-display font-black uppercase text-[16.2vw] text-brand-ink whitespace-nowrap">
               FAIZAN <span className="text-brand-accent">ALI</span>
             </span>
           </div>
@@ -245,21 +245,13 @@ export function Footer() {
       <div className="bg-[#E8F0FB] max-w-full px-4 sm:px-8 py-3">
         <div className="max-w-container mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-brand-muted">
           <span>© Copyright 2026, {profile.name}. All rights reserved.</span>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <button
-              type="button"
-              onClick={scrollToTop}
-              className="hover:text-brand-accent transition-colors font-medium"
-            >
-              Back to top
-            </button>
-            <a href={`mailto:${profile.email}`} className="hover:text-brand-accent transition-colors">
-              {profile.email}
-            </a>
-            <Link href="/ai-tools" className="hover:text-brand-accent transition-colors">
-              AI Growth Lab
-            </Link>
-          </div>
+          <button
+            type="button"
+            onClick={scrollToTop}
+            className="hover:text-brand-accent transition-colors font-medium"
+          >
+            Back to top
+          </button>
         </div>
       </div>
     </footer>
