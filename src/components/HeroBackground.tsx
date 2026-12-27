@@ -13,25 +13,20 @@ import {
 interface FloatingLogo {
   Icon: ComponentType<{ className?: string }>;
   label: string;
-  top?: string;
-  bottom?: string;
-  left?: string;
-  right?: string;
+  positionClass: string;
   sizeClass: string;
   rotate: string;
   delay: string;
   duration: string;
   anim: string;
-  desktopOnly?: boolean;
 }
 
 const FLOATING_LOGOS: FloatingLogo[] = [
   {
     Icon: MetaAds3D,
     label: "Meta Ads",
-    top: "12%",
-    left: "3.5%",
-    sizeClass: "w-10 h-10 lg:w-12 lg:h-12",
+    positionClass: "top-[2.5%] left-[2.5%] md:top-[12%] md:left-[3.5%]",
+    sizeClass: "w-7 h-7 sm:w-9 sm:h-9 md:w-10 md:h-10 lg:w-12 lg:h-12",
     rotate: "-10deg",
     delay: "0s",
     duration: "5.8s",
@@ -40,44 +35,58 @@ const FLOATING_LOGOS: FloatingLogo[] = [
   {
     Icon: GoogleAds3D,
     label: "Google Ads",
-    top: "10%",
-    right: "4%",
-    sizeClass: "w-10 h-10 lg:w-12 lg:h-12",
+    positionClass: "top-[2.5%] right-[2.5%] md:top-[10%] md:right-[4%]",
+    sizeClass: "w-7 h-7 sm:w-9 sm:h-9 md:w-10 md:h-10 lg:w-12 lg:h-12",
     rotate: "9deg",
     delay: "0.4s",
     duration: "6.4s",
     anim: "tc-float-3d-alt",
   },
   {
+    Icon: Facebook3D,
+    label: "Facebook",
+    positionClass: "top-[16.5%] left-[1.5%] md:top-[22%] md:left-[7%] xl:top-[26%] xl:left-[11%]",
+    sizeClass: "w-5 h-5 sm:w-7 sm:h-7 xl:w-9 xl:h-9",
+    rotate: "11deg",
+    delay: "1.8s",
+    duration: "7s",
+    anim: "tc-float-3d",
+  },
+  {
+    Icon: Google3D,
+    label: "Google",
+    positionClass: "top-[16.5%] right-[1.5%] md:top-[22%] md:right-[7%] xl:top-[25%] xl:right-[11%]",
+    sizeClass: "w-5 h-5 sm:w-7 sm:h-7 xl:w-9 xl:h-9",
+    rotate: "-9deg",
+    delay: "1.1s",
+    duration: "6.8s",
+    anim: "tc-float-3d-alt",
+  },
+  {
     Icon: YouTube3D,
     label: "YouTube",
-    top: "38%",
-    left: "2%",
-    sizeClass: "w-9 h-9 lg:w-11 lg:h-11",
+    positionClass: "top-[31%] left-[1%] md:top-[38%] md:left-[2%]",
+    sizeClass: "w-6 h-6 sm:w-8 sm:h-8 md:w-9 md:h-9 lg:w-11 lg:h-11",
     rotate: "7deg",
     delay: "0.9s",
     duration: "6.1s",
     anim: "tc-float-3d-alt",
-    desktopOnly: true,
   },
   {
     Icon: TikTok3D,
     label: "TikTok",
-    top: "36%",
-    right: "2.5%",
-    sizeClass: "w-9 h-9 lg:w-11 lg:h-11",
+    positionClass: "top-[31%] right-[1%] md:top-[36%] md:right-[2.5%]",
+    sizeClass: "w-6 h-6 sm:w-8 sm:h-8 md:w-9 md:h-9 lg:w-11 lg:h-11",
     rotate: "-8deg",
     delay: "1.2s",
     duration: "5.9s",
     anim: "tc-float-3d",
-    desktopOnly: true,
   },
   {
     Icon: Instagram3D,
     label: "Instagram",
-    bottom: "18%",
-    left: "3%",
-    sizeClass: "w-9 h-9 lg:w-11 lg:h-11",
+    positionClass: "bottom-[1.5%] left-[8%] md:bottom-[18%] md:left-[3%]",
+    sizeClass: "w-6 h-6 sm:w-8 sm:h-8 md:w-9 md:h-9 lg:w-11 lg:h-11",
     rotate: "-6deg",
     delay: "0.7s",
     duration: "6.6s",
@@ -86,37 +95,12 @@ const FLOATING_LOGOS: FloatingLogo[] = [
   {
     Icon: Shopify3D,
     label: "Shopify",
-    bottom: "16%",
-    right: "3.5%",
-    sizeClass: "w-9 h-9 lg:w-11 lg:h-11",
+    positionClass: "bottom-[1.5%] right-[8%] md:bottom-[16%] md:right-[3.5%]",
+    sizeClass: "w-6 h-6 sm:w-8 sm:h-8 md:w-9 md:h-9 lg:w-11 lg:h-11",
     rotate: "8deg",
     delay: "1.4s",
     duration: "6.2s",
     anim: "tc-float-3d-alt",
-  },
-  {
-    Icon: Facebook3D,
-    label: "Facebook",
-    top: "26%",
-    left: "11%",
-    sizeClass: "w-8 h-8 xl:w-9 xl:h-9",
-    rotate: "11deg",
-    delay: "1.8s",
-    duration: "7s",
-    anim: "tc-float-3d",
-    desktopOnly: true,
-  },
-  {
-    Icon: Google3D,
-    label: "Google",
-    top: "25%",
-    right: "11%",
-    sizeClass: "w-8 h-8 xl:w-9 xl:h-9",
-    rotate: "-9deg",
-    delay: "1.1s",
-    duration: "6.8s",
-    anim: "tc-float-3d-alt",
-    desktopOnly: true,
   },
 ];
 
@@ -137,9 +121,9 @@ export function HeroBackground() {
       />
 
       {/* Soft pulsing radial blue glow orbs */}
-      <div className="animate-pulse-glow absolute -top-24 -right-20 w-[380px] sm:w-[460px] h-[380px] sm:h-[460px] rounded-full blur-[95px] bg-[#086CE8]/[0.14]" />
+      <div className="animate-pulse-glow absolute -top-24 -right-20 w-[300px] sm:w-[460px] h-[300px] sm:h-[460px] rounded-full blur-[80px] sm:blur-[95px] bg-[#086CE8]/[0.14]" />
       <div
-        className="animate-pulse-glow absolute -bottom-24 -left-20 w-[340px] sm:w-[420px] h-[340px] sm:h-[420px] rounded-full blur-[90px] bg-[#0B8FF3]/[0.12]"
+        className="animate-pulse-glow absolute -bottom-24 -left-20 w-[280px] sm:w-[420px] h-[280px] sm:h-[420px] rounded-full blur-[80px] sm:blur-[90px] bg-[#0B8FF3]/[0.12]"
         style={{ animationDelay: "2.1s" }}
       />
 
@@ -148,21 +132,15 @@ export function HeroBackground() {
       <div className="animate-sweep-rl absolute bottom-[24%] left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#0B8FF3]/20 to-transparent" />
 
       {/* Rotating dashed orbital ring behind headline */}
-      <div className="animate-spin-slow hidden sm:block absolute -top-16 left-1/2 -translate-x-1/2 w-64 h-64 rounded-full border border-dashed border-[#086CE8]/20" />
+      <div className="animate-spin-slow absolute -top-12 sm:-top-16 left-1/2 -translate-x-1/2 w-44 h-44 sm:w-64 sm:h-64 rounded-full border border-dashed border-[#086CE8]/20" />
 
-      {/* Floating borderless 3D brand logos matching Footer */}
+      {/* Floating borderless 3D brand logos matching Footer (mobile + desktop) */}
       {FLOATING_LOGOS.map(
-        ({ Icon, label, sizeClass, rotate, delay, duration, anim, desktopOnly, ...pos }) => (
+        ({ Icon, label, positionClass, sizeClass, rotate, delay, duration, anim }) => (
           <span
             key={label}
-            className={`${
-              desktopOnly ? "hidden xl:flex" : "hidden md:flex"
-            } items-center justify-center absolute opacity-90 ${anim}`}
+            className={`flex items-center justify-center absolute opacity-90 ${positionClass} ${anim}`}
             style={{
-              top: pos.top,
-              bottom: pos.bottom,
-              left: pos.left,
-              right: pos.right,
               animationDelay: delay,
               animationDuration: duration,
             }}

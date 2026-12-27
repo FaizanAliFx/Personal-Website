@@ -134,13 +134,13 @@ const HERO_CHIPS = [
 
 export function PlatformBadgeChips({ className = "" }: { className?: string }) {
   return (
-    <div className={`flex flex-wrap items-center justify-center gap-2 ${className}`}>
+    <div className={`flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 ${className}`}>
       {HERO_CHIPS.map(({ label, Icon }) => (
         <span
           key={label}
-          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white shadow-[0_6px_18px_-10px_rgba(8,108,232,0.22)] font-display text-xs sm:text-[13px] font-semibold text-brand-ink transition-transform duration-300 hover:-translate-y-0.5"
+          className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-white shadow-[0_6px_18px_-10px_rgba(8,108,232,0.22)] font-display text-[10.5px] sm:text-[13px] font-semibold text-brand-ink transition-transform duration-300 hover:-translate-y-0.5"
         >
-          <Icon className="w-5 h-5 shrink-0" />
+          <Icon className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
           <span>{label}</span>
         </span>
       ))}
@@ -161,16 +161,16 @@ const STRIP_PLATFORMS = [
 
 export function PlatformStrip() {
   return (
-    <section aria-label="Advertising platforms" className="bg-white py-2.5 sm:py-3">
-      <div className="max-w-container mx-auto px-4 sm:px-6">
-        <div className="flex flex-wrap items-center justify-center lg:justify-between gap-x-6 sm:gap-x-8 gap-y-3">
+    <section aria-label="Advertising platforms" className="bg-white py-3 sm:py-3">
+      <div className="max-w-container mx-auto px-3 sm:px-6">
+        <div className="grid grid-cols-4 lg:flex lg:flex-wrap items-center justify-items-center lg:justify-between gap-x-2 sm:gap-x-6 gap-y-2.5 sm:gap-y-3">
           {STRIP_PLATFORMS.map(({ label, Icon }) => (
             <div
               key={label}
-              className="group inline-flex items-center gap-2 text-brand-ink font-display font-semibold text-xs sm:text-sm tracking-tight transition-transform duration-300 hover:-translate-y-0.5"
+              className="group inline-flex flex-col sm:flex-row items-center gap-1 sm:gap-2 text-brand-ink font-display font-semibold text-[10px] sm:text-sm tracking-tight transition-transform duration-300 hover:-translate-y-0.5"
             >
               <Icon className="w-6 h-6 sm:w-7 sm:h-7 transition-transform duration-300 group-hover:scale-110" />
-              <span>{label}</span>
+              <span className="whitespace-nowrap">{label}</span>
             </div>
           ))}
         </div>

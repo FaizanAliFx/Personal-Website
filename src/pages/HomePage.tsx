@@ -116,17 +116,19 @@ export function HomePage() {
   return (
     <main className="bg-intrax-grid">
       {/* HERO */}
-      <section className="relative pt-4 pb-5 sm:pt-7 sm:pb-7 bg-white overflow-hidden">
+      <section className="relative pt-4 pb-11 sm:pt-7 sm:pb-7 bg-white overflow-hidden">
         <HeroBackground />
 
         <div className="relative z-10 max-w-container mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="tc-fade-up inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/95 border border-blue-200/90 shadow-[0_8px_22px_-8px_rgba(8,108,232,0.22)] font-display text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-accent">
+          <div className="tc-fade-up inline-flex items-center gap-1.5 sm:gap-2.5 max-w-[78vw] sm:max-w-none px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-white/95 border border-blue-200/90 shadow-[0_8px_22px_-8px_rgba(8,108,232,0.22)] font-display text-[8.5px] sm:text-[11px] font-semibold uppercase tracking-[0.09em] sm:tracking-[0.16em] text-brand-accent">
             <LivePingDot />
-            {profile.role} · {profile.experienceYears} Years Exp
+            <span className="truncate">
+              {profile.role} · {profile.experienceYears} Years Exp
+            </span>
           </div>
 
-          <div className="relative max-w-5xl mx-auto mt-4">
-            <h1 className="font-display font-black uppercase text-[30px] sm:text-5xl lg:text-[62px] leading-[1.05] tracking-tight text-brand-ink">
+          <div className="relative max-w-5xl mx-auto mt-6 sm:mt-4 px-4 sm:px-0">
+            <h1 className="font-display font-black uppercase text-[24px] sm:text-5xl lg:text-[62px] leading-[1.08] sm:leading-[1.05] tracking-tight text-brand-ink">
               <span className="block overflow-hidden">
                 <span className="block tc-rise">Scaling E-commerce Brands With</span>
               </span>
@@ -136,7 +138,7 @@ export function HomePage() {
                     Profitable Ads
                     <span
                       aria-hidden="true"
-                      className="tc-grow-x absolute left-0 right-0 -bottom-1 h-[5px] sm:h-[7px] rounded-full bg-gradient-to-r from-[#086CE8] to-[#0B8FF3] opacity-35"
+                      className="tc-grow-x absolute left-0 right-0 -bottom-0.5 sm:-bottom-1 h-[4px] sm:h-[7px] rounded-full bg-gradient-to-r from-[#086CE8] to-[#0B8FF3] opacity-35"
                     />
                   </span>{" "}
                   &amp; <span className="text-blue-gradient">Strategy.</span>
@@ -144,17 +146,20 @@ export function HomePage() {
               </span>
             </h1>
 
-            {/* Editorial curved arrow annotation */}
-            <div className="hidden lg:flex flex-col items-center absolute -right-4 xl:-right-2 -top-11 rotate-6 pointer-events-none select-none tc-fade-up" style={{ animationDelay: "280ms" }}>
-              <span className="font-display font-bold text-[11px] uppercase tracking-wider text-brand-accent bg-blue-50/90 border border-blue-200 px-2.5 py-0.5 rounded-full shadow-sm">
+            {/* Editorial curved arrow annotation (mobile + desktop) */}
+            <div
+              className="flex flex-col items-center absolute right-1 sm:right-2 lg:-right-4 xl:-right-2 -top-6 sm:-top-9 lg:-top-11 rotate-6 pointer-events-none select-none tc-fade-up"
+              style={{ animationDelay: "280ms" }}
+            >
+              <span className="font-display font-bold text-[8.5px] sm:text-[11px] uppercase tracking-wider text-brand-accent bg-blue-50/90 border border-blue-200 px-2 sm:px-2.5 py-0.5 rounded-full shadow-sm whitespace-nowrap">
                 Verified ROAS
               </span>
-              <CurvedAnnotationArrow className="w-12 h-8 -mt-0.5 -ml-6" />
+              <CurvedAnnotationArrow className="w-7 h-5 sm:w-10 sm:h-7 lg:w-12 lg:h-8 -mt-0.5 -ml-3 sm:-ml-5 lg:-ml-6" />
             </div>
           </div>
 
           <p
-            className="tc-fade-up mt-4 text-sm sm:text-base lg:text-lg text-brand-body max-w-2xl mx-auto leading-relaxed"
+            className="tc-fade-up mt-3 sm:mt-4 px-5 sm:px-0 text-[12.5px] sm:text-base lg:text-lg text-brand-body max-w-2xl mx-auto leading-relaxed"
             style={{ animationDelay: "160ms" }}
           >
             I&apos;m <strong className="font-semibold text-brand-ink">{profile.name}</strong> —{" "}
@@ -162,22 +167,22 @@ export function HomePage() {
             Meta, TikTok, Google &amp; Snapchat Ads.
           </p>
 
-          <div className="tc-fade-up mt-5" style={{ animationDelay: "200ms" }}>
+          <div className="tc-fade-up mt-3.5 sm:mt-5 px-2 sm:px-0" style={{ animationDelay: "200ms" }}>
             <PlatformBadgeChips />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 mt-6 sm:mt-8 text-left">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 mt-4 sm:mt-8 text-left">
             {HERO_FEATURES.map((feat, idx) => (
               <RevealBounce key={idx} delayMs={idx * 75}>
-                <div className="h-full relative glass-card rounded-2xl p-4 sm:p-5 bounce-card overflow-hidden group">
-                  <div className="tc-halftone absolute right-0 top-0 w-24 h-24 opacity-45 rounded-bl-3xl pointer-events-none" />
-                  <div className="absolute right-2.5 top-2.5 opacity-[0.09] scale-125 pointer-events-none transition-transform duration-500 group-hover:scale-150 group-hover:rotate-6">
-                    <feat.Icon className="w-11 h-11" />
+                <div className="h-full relative glass-card rounded-2xl p-3 sm:p-5 bounce-card overflow-hidden group">
+                  <div className="tc-halftone absolute right-0 top-0 w-16 h-16 sm:w-24 sm:h-24 opacity-45 rounded-bl-3xl pointer-events-none" />
+                  <div className="absolute right-2 top-2 sm:right-2.5 sm:top-2.5 opacity-[0.09] scale-100 sm:scale-125 pointer-events-none transition-transform duration-500 group-hover:scale-150 group-hover:rotate-6">
+                    <feat.Icon className="w-8 h-8 sm:w-11 sm:h-11" />
                   </div>
-                  <div className="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-50 to-sky-100/80 border border-blue-200/90 shadow-[0_6px_16px_-6px_rgba(8,108,232,0.28)] flex items-center justify-center mb-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105">
-                    <feat.Icon className="w-6 h-6" />
+                  <div className="relative w-8 h-8 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-gradient-to-br from-blue-50 to-sky-100/80 border border-blue-200/90 shadow-[0_6px_16px_-6px_rgba(8,108,232,0.28)] flex items-center justify-center mb-2 sm:mb-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105">
+                    <feat.Icon className="w-4 h-4 sm:w-6 sm:h-6" />
                   </div>
-                  <p className="relative text-xs sm:text-sm text-brand-body leading-relaxed">
+                  <p className="relative text-[10.5px] sm:text-sm text-brand-body leading-[1.42] sm:leading-relaxed">
                     {feat.text}
                   </p>
                 </div>
@@ -186,17 +191,17 @@ export function HomePage() {
           </div>
 
           <RevealBounce delayMs={220}>
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 mt-6 sm:mt-8 max-w-md sm:max-w-none mx-auto">
+            <div className="flex flex-row flex-wrap items-center justify-center gap-2 sm:gap-3 mt-5 sm:mt-8 mx-auto">
               <Link
                 href="/case-studies"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full btn-personal-primary font-display text-xs sm:text-sm font-semibold uppercase tracking-wider"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-full btn-personal-primary font-display text-[10.5px] sm:text-sm font-semibold uppercase tracking-wider whitespace-nowrap"
               >
                 View Case Studies
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </Link>
               <Link
                 href="/charges"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#F2F7FF] hover:bg-blue-100/80 font-display text-xs sm:text-sm font-semibold uppercase tracking-wider text-brand-accent transition-all hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-full bg-[#F2F7FF] hover:bg-blue-100/80 font-display text-[10.5px] sm:text-sm font-semibold uppercase tracking-wider text-brand-accent transition-all hover:-translate-y-0.5 whitespace-nowrap"
               >
                 See Charges &amp; Packages
               </Link>
@@ -236,27 +241,27 @@ export function HomePage() {
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
               {FLOW_CARDS.map((card) => (
                 <Link
                   key={card.href}
                   href={card.href}
-                  className="group glass-card rounded-2xl p-4 sm:p-5 min-h-[178px] sm:min-h-[195px] flex flex-col justify-between gap-4 bounce-card relative overflow-hidden"
+                  className="group glass-card rounded-2xl p-3.5 sm:p-5 min-h-[146px] sm:min-h-[195px] flex flex-col justify-between gap-3 sm:gap-4 bounce-card relative overflow-hidden"
                 >
-                  <div className="tc-halftone absolute right-0 bottom-0 w-24 h-24 opacity-35 pointer-events-none" />
+                  <div className="tc-halftone absolute right-0 bottom-0 w-16 h-16 sm:w-24 sm:h-24 opacity-35 pointer-events-none" />
                   <div className="flex items-center justify-between relative z-10">
-                    <span className="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-50 to-sky-100/80 border border-blue-200/90 flex items-center justify-center shadow-[0_6px_14px_-6px_rgba(8,108,232,0.28)] transition-transform duration-300 group-hover:scale-105">
-                      <card.Icon className="w-6 h-6" />
+                    <span className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-gradient-to-br from-blue-50 to-sky-100/80 border border-blue-200/90 flex items-center justify-center shadow-[0_6px_14px_-6px_rgba(8,108,232,0.28)] transition-transform duration-300 group-hover:scale-105">
+                      <card.Icon className="w-4.5 h-4.5 sm:w-6 sm:h-6" />
                     </span>
-                    <span className="text-[11px] font-display font-bold text-brand-accent/70 bg-blue-50 border border-blue-100 px-2 py-0.5 rounded-full">
+                    <span className="text-[10px] sm:text-[11px] font-display font-bold text-brand-accent/70 bg-blue-50 border border-blue-100 px-1.5 sm:px-2 py-0.5 rounded-full">
                       {card.num}
                     </span>
                   </div>
-                  <div className="relative z-10 pr-14">
-                    <h3 className="font-display font-semibold uppercase text-lg text-brand-ink group-hover:text-brand-accent transition-colors">
+                  <div className="relative z-10 pr-8 sm:pr-14">
+                    <h3 className="font-display font-semibold uppercase text-[13px] sm:text-lg text-brand-ink group-hover:text-brand-accent transition-colors leading-tight">
                       {card.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-brand-muted mt-1.5 leading-snug">
+                    <p className="text-[10.5px] sm:text-sm text-brand-muted mt-1 sm:mt-1.5 leading-snug">
                       {card.desc}
                     </p>
                   </div>
@@ -265,7 +270,7 @@ export function HomePage() {
                     alt=""
                     aria-hidden="true"
                     loading="lazy"
-                    className="absolute -right-2 -bottom-2 w-20 h-20 object-contain mix-blend-multiply opacity-90 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6 pointer-events-none select-none"
+                    className="absolute -right-2 -bottom-2 w-12 h-12 sm:w-20 sm:h-20 object-contain mix-blend-multiply opacity-85 sm:opacity-90 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6 pointer-events-none select-none"
                   />
                 </Link>
               ))}
@@ -432,7 +437,7 @@ export function HomePage() {
                     (rev, idx) => (
                       <div
                         key={`${rev.id}-${idx}`}
-                        className="w-[285px] sm:w-[360px] shrink-0 glass-card rounded-2xl p-4 sm:p-5 bounce-card flex flex-col justify-between gap-4"
+                        className="w-[260px] sm:w-[360px] shrink-0 glass-card rounded-2xl p-3.5 sm:p-5 bounce-card flex flex-col justify-between gap-3.5 sm:gap-4"
                       >
                         <button
                           type="button"
@@ -486,7 +491,7 @@ export function HomePage() {
                     (rev, idx) => (
                       <div
                         key={`${rev.id}-${idx}`}
-                        className="w-[285px] sm:w-[350px] shrink-0 glass-card rounded-2xl p-4 sm:p-5 bounce-card flex flex-col justify-between gap-3.5"
+                        className="w-[260px] sm:w-[350px] shrink-0 glass-card rounded-2xl p-3.5 sm:p-5 bounce-card flex flex-col justify-between gap-3 sm:gap-3.5"
                       >
                         <div className="space-y-2.5">
                           <div className="flex items-center justify-between gap-2">
@@ -549,7 +554,7 @@ export function HomePage() {
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-10">
+              <div className="grid grid-cols-2 gap-4 sm:gap-6 md:gap-10">
                 {PROCESS_STEPS.map((item, idx) => (
                   <RevealBounce key={item.step} delayMs={idx * 70}>
                     <div
@@ -557,13 +562,13 @@ export function HomePage() {
                         idx % 2 === 0 ? "md:text-right md:pr-6" : "md:text-left md:pl-6"
                       } space-y-1`}
                     >
-                      <span className="font-display text-[11px] font-semibold uppercase tracking-widest text-brand-accent">
+                      <span className="font-display text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest text-brand-accent">
                         {item.step}
                       </span>
-                      <h3 className="font-display font-semibold text-lg text-brand-ink">
+                      <h3 className="font-display font-semibold text-sm sm:text-lg text-brand-ink leading-snug">
                         {item.title}
                       </h3>
-                      <p className="text-xs sm:text-sm text-brand-body leading-relaxed">
+                      <p className="text-[11px] sm:text-sm text-brand-body leading-relaxed">
                         {item.desc}
                       </p>
                     </div>
