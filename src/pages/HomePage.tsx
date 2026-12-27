@@ -1,9 +1,6 @@
 import { useEffect, useState } from "react";
 import {
   ArrowRight,
-  Calendar,
-  CheckCircle2,
-  Clock,
   Play,
   Star,
   Video,
@@ -32,6 +29,7 @@ import { RevealBounce, ScrollScale } from "@/src/components/Motion";
 import { PlatformBadgeChips, PlatformStrip } from "@/src/components/PlatformIcons";
 import { FounderSection } from "@/src/components/FounderSection";
 import { FaqSection } from "@/src/components/FaqSection";
+import { MeetingScheduler } from "@/src/components/MeetingScheduler";
 
 const ASSET_3D_CHART = "/src/assets/images/hero_growth_chart_1798372714060.jpg";
 const ASSET_3D_TARGET = "/src/assets/images/hero_target_roas_1798372715525.jpg";
@@ -102,9 +100,6 @@ const FLOW_CARDS = [
 export function HomePage() {
   const { profile, portfolioBrands, reviews } = useCms();
   const [activeVideo, setActiveVideo] = useState<Review | null>(null);
-  const [selectedDay, setSelectedDay] = useState("Tomorrow");
-  const [selectedTime, setSelectedTime] = useState("03:00 PM PKT");
-  const [slotConfirmed, setSlotConfirmed] = useState(false);
 
   const videoReviews = reviews.filter((r) => r.type === "video");
   const textReviews = reviews.filter((r) => r.type === "text");
@@ -642,138 +637,9 @@ export function HomePage() {
 
       {/* MEETING CONSULTATION */}
       <ScrollScale>
-        <section id="meeting" className="py-4 sm:py-6 bg-[#F5F9FF]/60">
-          <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-5xl mx-auto glass-card rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-              <div className="lg:col-span-6 p-5 sm:p-7 space-y-3.5 bg-white">
-                <span className="font-display text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-accent">
-                  Strategy Consultation
-                </span>
-                <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-brand-ink leading-tight">
-                  Ready to Scale With <span className="text-blue-gradient">{profile.name}?</span>
-                </h2>
-                <p className="text-xs sm:text-sm text-brand-body leading-relaxed">
-                  Book a 1-on-1 strategy session to audit your Meta, TikTok, Google, or Snapchat ad
-                  accounts and map out your highest-leverage growth opportunities.
-                </p>
-                <div className="space-y-2 pt-1.5 text-xs sm:text-sm text-brand-ink font-medium">
-                  <div className="flex items-center gap-2.5">
-                    <Clock className="w-4 h-4 text-brand-accent shrink-0 mg-icon-bob" />
-                    <span>30 Minute 1-on-1 Strategy Session</span>
-                  </div>
-                  <div className="flex items-center gap-2.5">
-                    <Calendar className="w-4 h-4 text-brand-accent shrink-0 mg-icon-bob" />
-                    <span>Google Meet / WhatsApp ({profile.phone})</span>
-                  </div>
-                </div>
-                <div className="pt-2 flex flex-col gap-1.5">
-                  <Link
-                    href="/ai-tools"
-                    className="inline-flex items-center gap-1.5 text-xs font-display font-semibold text-brand-accent hover:underline"
-                  >
-                    Try AI Ad Audit &amp; Hook Lab
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                  <Link
-                    href="/workspace"
-                    className="inline-flex items-center gap-1.5 text-xs font-display font-semibold text-brand-ink/80 hover:text-brand-accent hover:underline"
-                  >
-                    Open Google Workspace Hub (Drive, Sheets, Calendar, Meet &amp; Gmail)
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </div>
-
-              <div className="lg:col-span-6 p-5 sm:p-8 bg-white/90 flex flex-col justify-between space-y-4">
-                <div>
-                  <h3 className="font-display font-semibold text-base sm:text-lg text-brand-ink">
-                    Select a Date &amp; Time
-                  </h3>
-                  <p className="text-[11px] font-display font-semibold uppercase tracking-widest text-brand-accent mt-0.5">
-                    30 Minute Strategy Session
-                  </p>
-                  <div className="mt-3.5 space-y-2.5">
-                    <div className="grid grid-cols-4 gap-2">
-                      {["Tomorrow", "Wed", "Thu", "Fri"].map((day) => (
-                        <button
-                          key={day}
-                          type="button"
-                          onClick={() => {
-                            setSelectedDay(day);
-                            setSlotConfirmed(false);
-                          }}
-                          className={`py-2 rounded-xl text-xs font-display font-semibold border transition-all ${
-                            selectedDay === day
-                              ? "bg-brand-accent text-white border-brand-accent"
-                              : "bg-white text-brand-ink border-slate-200 hover:border-brand-accent"
-                          }`}
-                        >
-                          {day}
-                        </button>
-                      ))}
-                    </div>
-                    <div className="grid grid-cols-2 gap-2">
-                      {["12:00 PM PKT", "03:00 PM PKT", "06:00 PM PKT", "09:00 PM PKT"].map(
-                        (time) => (
-                          <button
-                            key={time}
-                            type="button"
-                            onClick={() => {
-                              setSelectedTime(time);
-                              setSlotConfirmed(false);
-                            }}
-                            className={`py-2 px-3 rounded-xl text-xs font-display font-semibold border transition-all ${
-                              selectedTime === time
-                                ? "bg-brand-ink text-white border-brand-ink"
-                                : "bg-slate-50 text-brand-body border-slate-200 hover:border-brand-ink"
-                            }`}
-                          >
-                            {time}
-                          </button>
-                        )
-                      )}
-                    </div>
-                  </div>
-                </div>
-
-                {slotConfirmed ? (
-                  <div className="rounded-2xl bg-blue-50 border border-blue-200 p-3.5 text-xs sm:text-sm text-brand-ink space-y-2">
-                    <div className="flex items-center gap-2 font-display font-semibold text-brand-accent">
-                      <CheckCircle2 className="w-4 h-4 shrink-0" />
-                      Slot Selected: {selectedDay} at {selectedTime}
-                    </div>
-                    <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-                      <a
-                        href={`${profile.whatsapp}?text=${encodeURIComponent(
-                          `Hi Faizan, I would like to book a 30-min strategy session for ${selectedDay} at ${selectedTime}.`
-                        )}`}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-display font-semibold uppercase tracking-wider text-brand-accent underline"
-                      >
-                        Confirm on WhatsApp ↗
-                      </a>
-                      <Link
-                        href={`/workspace?tab=calendar&day=${encodeURIComponent(
-                          selectedDay
-                        )}&time=${encodeURIComponent(selectedTime)}`}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-accent text-white text-xs font-display font-semibold hover:bg-blue-700 transition-colors w-fit"
-                      >
-                        Add to Google Calendar →
-                      </Link>
-                    </div>
-                  </div>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => setSlotConfirmed(true)}
-                    className="w-full py-3 rounded-full btn-personal-primary font-display text-xs font-semibold uppercase tracking-wider"
-                  >
-                    Confirm {selectedDay} · {selectedTime} →
-                  </button>
-                )}
-              </div>
-            </div>
+        <section id="meeting" className="py-5 sm:py-8 bg-white">
+          <div className="max-w-container mx-auto px-3 sm:px-6 lg:px-8">
+            <MeetingScheduler />
           </div>
         </section>
       </ScrollScale>

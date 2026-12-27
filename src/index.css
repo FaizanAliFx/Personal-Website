@@ -759,6 +759,29 @@ video {
   display: none;
 }
 
+.booking-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #086ce8 #e8f0fb;
+}
+
+.booking-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.booking-scroll::-webkit-scrollbar-track {
+  background: #e8f0fb;
+  border-radius: 9999px;
+}
+
+.booking-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #086ce8 0%, #0b8ff3 100%);
+  border-radius: 9999px;
+}
+
+.booking-scroll::-webkit-scrollbar-thumb:hover {
+  background: #0656bd;
+}
+
 /* Defer off-screen rendering for ultra-fast initial paint on mobile & 3G/4G devices */
 #portfolio,
 #case-studies,
