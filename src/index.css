@@ -89,37 +89,31 @@ video {
 }
 
 .glass-card {
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: saturate(165%) blur(18px);
-  -webkit-backdrop-filter: saturate(165%) blur(18px);
-  box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.06);
-  border: 1px solid #e3eaf3;
+  background: #FFFFFF;
+  box-shadow: 0 10px 28px -12px rgba(8, 108, 232, 0.14);
+  border: 0;
 }
 
 .glass-soft {
-  background: rgba(248, 250, 252, 0.72);
-  backdrop-filter: saturate(150%) blur(14px);
-  -webkit-backdrop-filter: saturate(150%) blur(14px);
-  border: 1px solid #e3eaf3;
+  background: #F5F9FF;
+  border: 0;
 }
 
 .btn-personal-primary {
-  background-color: #0F172A;
+  background-color: #086CE8;
   color: #FFFFFF;
-  border: 2px solid #0f172a;
-  box-shadow: 0 12px 26px -8px rgba(15, 23, 42, 0.28);
+  border: 0;
+  box-shadow: 0 10px 24px -8px rgba(8, 108, 232, 0.42);
   transition:
     transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
     background-color 0.25s ease,
-    border-color 0.25s ease,
     box-shadow 0.3s ease;
 }
 
 .btn-personal-primary:hover {
-  background-color: #086CE8;
-  border-color: #086CE8;
-  transform: translateY(-3px) scale(1.02);
-  box-shadow: 0 18px 36px -10px rgba(8, 108, 232, 0.36);
+  background-color: #0656BD;
+  transform: translateY(-2px) scale(1.015);
+  box-shadow: 0 16px 32px -10px rgba(8, 108, 232, 0.5);
 }
 
 .btn-personal-primary:active {
@@ -444,3 +438,326 @@ video {
     transform: none !important;
   }
 }
+
+/* Official Google Sign-In button styling */
+.gsi-material-button {
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  -webkit-appearance: none;
+  background-color: #ffffff;
+  background-image: none;
+  border: 1px solid #747775;
+  border-radius: 9999px;
+  box-sizing: border-box;
+  color: #1f1f1f;
+  cursor: pointer;
+  font-family: "Inter", "Roboto", arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  height: 44px;
+  letter-spacing: 0.25px;
+  outline: none;
+  overflow: hidden;
+  padding: 0 20px;
+  position: relative;
+  text-align: center;
+  transition: background-color 0.218s, border-color 0.218s, box-shadow 0.218s;
+  vertical-align: middle;
+  white-space: nowrap;
+  width: auto;
+  max-width: 400px;
+  min-width: min-content;
+}
+
+.gsi-material-button .gsi-material-button-icon {
+  height: 20px;
+  margin-right: 12px;
+  min-width: 20px;
+  width: 20px;
+}
+
+.gsi-material-button .gsi-material-button-content-wrapper {
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  height: 100%;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+}
+
+.gsi-material-button .gsi-material-button-contents {
+  flex-grow: 1;
+  font-family: "Inter", "Roboto", arial, sans-serif;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: top;
+}
+
+.gsi-material-button .gsi-material-button-state {
+  transition: opacity 0.218s;
+  bottom: 0;
+  left: 0;
+  opacity: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.gsi-material-button:disabled {
+  cursor: default;
+  background-color: #ffffff61;
+  border-color: #1f1f1f1f;
+}
+
+.gsi-material-button:disabled .gsi-material-button-contents,
+.gsi-material-button:disabled .gsi-material-button-icon {
+  opacity: 0.38;
+}
+
+.gsi-material-button:not(:disabled):active .gsi-material-button-state,
+.gsi-material-button:not(:disabled):focus .gsi-material-button-state {
+  background-color: #303030;
+  opacity: 0.12;
+}
+
+.gsi-material-button:not(:disabled):hover {
+  box-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
+}
+
+.gsi-material-button:not(:disabled):hover .gsi-material-button-state {
+  background-color: #303030;
+  opacity: 0.08;
+}
+
+/* Editorial motion & visual accents (brand blue & white palette) */
+@keyframes tc-ping-kf {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  70%,
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+@keyframes tc-rise-kf {
+  from {
+    transform: translateY(105%);
+    opacity: 0.15;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes tc-fade-up-kf {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tc-grow-x-kf {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes tc-modal-open-kf {
+  from {
+    opacity: 0;
+    transform: perspective(1400px) rotateX(-9deg) translateY(56px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1400px) rotateX(0deg) translateY(0) scale(1);
+  }
+}
+
+@keyframes tc-float-3d-kf {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(2deg);
+  }
+}
+
+@keyframes tc-float-3d-alt-kf {
+  0%,
+  100% {
+    transform: translateY(-4px) rotate(2deg);
+  }
+  50% {
+    transform: translateY(10px) rotate(-2deg);
+  }
+}
+
+.tc-ping-ring {
+  animation: tc-ping-kf 1.9s cubic-bezier(0.2, 0.9, 0.3, 1) infinite;
+}
+
+.tc-rise {
+  animation: tc-rise-kf 0.72s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+.tc-fade-up {
+  animation: tc-fade-up-kf 0.65s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+.tc-grow-x {
+  transform-origin: left center;
+  animation: tc-grow-x-kf 0.85s cubic-bezier(0.2, 0.9, 0.3, 1) 0.25s both;
+}
+
+.tc-modal-open {
+  animation: tc-modal-open-kf 0.48s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+.tc-float-3d {
+  animation: tc-float-3d-kf 5.8s ease-in-out infinite;
+}
+
+.tc-float-3d-alt {
+  animation: tc-float-3d-alt-kf 6.4s ease-in-out infinite;
+}
+
+.tc-halftone {
+  background-image: radial-gradient(rgba(8, 108, 232, 0.18) 1px, transparent 1px);
+  background-size: 7px 7px;
+}
+
+.tc-halo {
+  filter: drop-shadow(0 0 1.5px #ffffff)
+    drop-shadow(0 0 10px rgba(255, 255, 255, 0.9))
+    drop-shadow(0 18px 28px rgba(8, 108, 232, 0.2));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tc-ping-ring,
+  .tc-rise,
+  .tc-fade-up,
+  .tc-grow-x,
+  .tc-modal-open,
+  .tc-float-3d,
+  .tc-float-3d-alt {
+    animation: none !important;
+  }
+}
+
+/* Mobile-first animation optimization: silky 60fps GPU motion without jank or overflow */
+@media (max-width: 639px) {
+  .animate-drift-lr,
+  .animate-drift-rl,
+  .animate-sweep-lr,
+  .animate-sweep-rl {
+    animation-duration: 11s !important;
+    will-change: transform;
+  }
+
+  .animate-pulse-glow {
+    filter: blur(55px) !important;
+    animation-duration: 8s !important;
+    opacity: 0.45 !important;
+  }
+
+  .tc-rise {
+    animation-duration: 0.5s !important;
+  }
+
+  .tc-fade-up {
+    animation-duration: 0.45s !important;
+  }
+
+  .tc-grow-x {
+    animation-duration: 0.6s !important;
+  }
+
+  .tc-modal-open {
+    animation-duration: 0.34s !important;
+  }
+
+  .tc-float-3d,
+  .tc-float-3d-alt {
+    animation-duration: 7.5s !important;
+    will-change: transform;
+  }
+
+  .tc-halo {
+    filter: drop-shadow(0 8px 16px rgba(8, 108, 232, 0.16));
+  }
+
+  .marquee-track {
+    animation-duration: 28s !important;
+  }
+
+  .marquee-cards-track {
+    will-change: transform;
+  }
+
+  /* Avoid sticky hover jumps on touch devices */
+  .bounce-card:hover {
+    transform: none;
+  }
+  .bounce-card:active {
+    transform: scale(0.985);
+    transition: transform 0.12s ease-out;
+  }
+}
+
+/* Use GPU compositing across reveal & scroll sections */
+.tc-rise,
+.tc-fade-up,
+.tc-grow-x,
+.tc-ping-ring,
+.tc-float-3d,
+.tc-float-3d-alt,
+.reveal-bounce {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Defer off-screen rendering for ultra-fast initial paint on mobile & 3G/4G devices */
+#portfolio,
+#case-studies,
+#reviews,
+#trust-process,
+#founder,
+#meeting,
+#faqs {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 520px;
+}
+
+/* Keep marquees and floating elements on dedicated GPU layers for 60fps smoothness */
+.marquee-track,
+.marquee-cards-track,
+.tc-float-3d,
+.tc-float-3d-alt {
+  transform: translate3d(0, 0, 0);
+}
+

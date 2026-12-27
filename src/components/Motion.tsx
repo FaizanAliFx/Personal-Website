@@ -26,7 +26,7 @@ export function RevealBounce({
           observer.unobserve(el);
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0.06, rootMargin: "0px 0px -16px 0px" }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -72,11 +72,11 @@ export function ScrollScale({
       const vh = window.innerHeight || 800;
       const start = 0.94 * vh;
       const progress = Math.min(Math.max((start - rect.top) / Math.max(start - 0.42 * vh, 1), 0), 1);
-      el.style.transform = `translate3d(0, ${((1 - progress) * 28).toFixed(2)}px, 0) scale(${(
-        0.955 +
-        0.045 * progress
+      el.style.transform = `translate3d(0, ${((1 - progress) * 24).toFixed(1)}px, 0) scale(${(
+        0.965 +
+        0.035 * progress
       ).toFixed(4)})`;
-      el.style.opacity = (0.32 + 0.68 * progress).toFixed(3);
+      el.style.opacity = (0.4 + 0.6 * progress).toFixed(3);
       raf = null;
     };
 
@@ -94,11 +94,10 @@ export function ScrollScale({
           raf = window.requestAnimationFrame(update);
         }
       },
-      { rootMargin: "80px 0px 80px 0px", threshold: 0 }
+      { rootMargin: "100px 0px 100px 0px", threshold: 0 }
     );
 
     observer.observe(el);
-    update();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule, { passive: true });
 

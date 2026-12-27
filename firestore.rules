@@ -1,0 +1,98 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerified() && request.auth.uid == userId;
+    }
+
+    function isSiteOwner() {
+      return isVerified() && request.auth.token.email == 'faizansheikhfb@gmail.com';
+    }
+
+    function isValidEmail(email) {
+      return email is string && email.size() >= 5 && email.size() <= 180 && email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+    }
+
+    function isValidInquiry(data) {
+      return data.keys().hasAll(['name', 'email', 'message', 'status', 'createdAt'])
+        && data.keys().hasOnly(['name', 'email', 'storeUrl', 'selectedPackage', 'message', 'status', 'createdAt'])
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && isValidEmail(data.email)
+        && (!('storeUrl' in data) || (data.storeUrl is string && data.storeUrl.size() <= 300))
+        && (!('selectedPackage' in data) || (data.selectedPackage is string && data.selectedPackage.size() <= 80))
+        && data.message is string && data.message.size() >= 1 && data.message.size() <= 2000
+        && data.status in ['new', 'reviewed', 'archived']
+        && data.createdAt is timestamp;
+    }
+
+    function isValidAiReport(data, userId) {
+      return data.keys().hasAll(['ownerId', 'kind', 'title', 'content', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'kind', 'title', 'content', 'createdAt'])
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.kind in ['audit', 'creative']
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && data.content is string && data.content.size() >= 1 && data.content.size() <= 12000
+        && data.createdAt is timestamp;
+    }
+
+    // Public project inquiries (strictly validated create; owner-only read/manage for PII isolation)
+    match /inquiries/{inquiryId} {
+      allow create: if isValidId(inquiryId)
+        && isValidInquiry(incoming())
+        && incoming().status == 'new'
+        && incoming().createdAt == request.time;
+
+      allow get: if isValidId(inquiryId) && isSiteOwner();
+      allow list: if isSiteOwner();
+
+      allow update: if isValidId(inquiryId)
+        && isSiteOwner()
+        && isValidInquiry(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+
+      allow delete: if isValidId(inquiryId) && isSiteOwner();
+    }
+
+    // Private saved AI reports per authenticated user
+    match /users/{userId}/aiReports/{reportId} {
+      allow get: if isValidId(userId) && isValidId(reportId) && isOwner(userId) && existing().ownerId == userId;
+      allow list: if isValidId(userId) && isOwner(userId) && existing().ownerId == userId;
+
+      allow create: if isValidId(userId)
+        && isValidId(reportId)
+        && isOwner(userId)
+        && isValidAiReport(incoming(), userId)
+        && incoming().createdAt == request.time;
+
+      allow update: if false;
+
+      allow delete: if isValidId(userId) && isValidId(reportId) && isOwner(userId) && existing().ownerId == userId;
+    }
+  }
+}

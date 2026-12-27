@@ -1,7 +1,8 @@
 import { type FormEvent, useEffect, useState } from "react";
 import { useCms } from "@/src/lib/cmsStore";
-import { useSearchParams } from "@/src/lib/router";
+import { Link, useSearchParams } from "@/src/lib/router";
 import { RevealBounce, ScrollScale } from "@/src/components/Motion";
+import { INQUIRY_LIMITS, saveInquiryToFirestore } from "@/src/lib/firestore";
 
 export function ContactPage() {
   const { profile, packages, addInquiry } = useCms();
@@ -13,29 +14,36 @@ export function ContactPage() {
   const [storeUrl, setStoreUrl] = useState("");
   const [selectedPackage, setSelectedPackage] = useState(initialPkg);
   const [message, setMessage] = useState("");
-  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   useEffect(() => {
     if (initialPkg) setSelectedPackage(initialPkg);
   }, [initialPkg]);
 
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setStatus("sending");
-    setTimeout(() => {
-      addInquiry({
-        name: name.trim(),
-        email: email.trim(),
-        storeUrl: storeUrl.trim(),
-        selectedPackage,
-        message: message.trim(),
-      });
+    setErrorMsg(null);
+    const trimmed = {
+      name: name.trim(),
+      email: email.trim(),
+      storeUrl: storeUrl.trim(),
+      selectedPackage,
+      message: message.trim(),
+    };
+    try {
+      await saveInquiryToFirestore(trimmed);
+      addInquiry(trimmed);
       setStatus("sent");
       setName("");
       setEmail("");
       setStoreUrl("");
       setMessage("");
-    }, 300);
+    } catch {
+      setStatus("error");
+      setErrorMsg("Could not submit your inquiry right now. Please try again or reach out on WhatsApp.");
+    }
   }
 
   return (
@@ -129,6 +137,40 @@ export function ContactPage() {
                     ↗
                   </span>
                 </a>
+
+                <Link
+                  href="/workspace?tab=sheets"
+                  className="glass-card rounded-2xl p-4 flex items-center justify-between bounce-card group border border-blue-200/80 bg-blue-50/40"
+                >
+                  <div>
+                    <div className="text-[11px] font-display font-semibold uppercase tracking-wider text-brand-accent">
+                      Google Workspace
+                    </div>
+                    <div className="font-display font-semibold text-sm sm:text-base text-brand-ink mt-0.5">
+                      Open Google Sheets &amp; Workspace Hub
+                    </div>
+                  </div>
+                  <span className="text-brand-accent font-semibold group-hover:translate-x-1 transition-transform">
+                    →
+                  </span>
+                </Link>
+
+                <Link
+                  href="/ai-tools"
+                  className="glass-card rounded-2xl p-4 flex items-center justify-between bounce-card group border border-slate-200 bg-white"
+                >
+                  <div>
+                    <div className="text-[11px] font-display font-semibold uppercase tracking-wider text-brand-accent">
+                      AI Growth Lab
+                    </div>
+                    <div className="font-display font-semibold text-sm sm:text-base text-brand-ink mt-0.5">
+                      Run Instant AI Ad Audit &amp; Hook Lab
+                    </div>
+                  </div>
+                  <span className="text-brand-accent font-semibold group-hover:translate-x-1 transition-transform">
+                    →
+                  </span>
+                </Link>
               </div>
             </RevealBounce>
 
@@ -140,6 +182,7 @@ export function ContactPage() {
                   </label>
                   <input
                     required
+                    maxLength={INQUIRY_LIMITS.nameMax}
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Your full name"
@@ -220,9 +263,12 @@ export function ContactPage() {
 
                 {status === "sent" && (
                   <p className="text-xs text-emerald-700 font-semibold text-center">
-                    Thank you! Your inquiry has been received. You can also message directly on
+                    Thank you! Your inquiry has been saved. You can also message directly on
                     WhatsApp ({profile.phone}).
                   </p>
+                )}
+                {status === "error" && errorMsg && (
+                  <p className="text-xs text-red-700 font-semibold text-center">{errorMsg}</p>
                 )}
               </form>
             </RevealBounce>

@@ -1,0 +1,98 @@
+{
+  "entities": {
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "A project consultation or contact form inquiry submitted by a visitor.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Full name of the prospective client."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 180,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+          "description": "Contact email address of the prospective client."
+        },
+        "storeUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional website or e-commerce store URL."
+        },
+        "selectedPackage": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Optional consulting package selected in the form."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "Ad budget, margin, and campaign scaling goal."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "reviewed", "archived"],
+          "description": "Inquiry workflow status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the inquiry was created."
+        }
+      },
+      "required": ["name", "email", "message", "status", "createdAt"]
+    },
+    "AiReport": {
+      "title": "AiReport",
+      "description": "An AI Ad Audit or Copy & Hook brief saved by a signed-in user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the user who saved the report."
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["audit", "creative"],
+          "description": "Type of saved AI report."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Short display title for the saved report."
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12000,
+          "description": "Formatted text content of the audit or creative brief."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the report was saved."
+        }
+      },
+      "required": ["ownerId", "kind", "title", "content", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Stores submitted contact form inquiries with strict creation validation and owner-only read access."
+    },
+    "/users/{userId}/aiReports/{reportId}": {
+      "schema": { "$ref": "#/entities/AiReport" },
+      "description": "Stores private AI audit and creative brief snapshots owned by each authenticated user."
+    }
+  }
+}

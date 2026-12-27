@@ -3,7 +3,6 @@ import {
   ArrowRight,
   Calendar,
   CheckCircle2,
-  ChevronDown,
   Clock,
   Play,
   Star,
@@ -11,7 +10,6 @@ import {
   X,
 } from "lucide-react";
 import {
-  FAQS,
   FEATURED_CASE_STUDIES,
   MARQUEE_ITEMS,
   PROCESS_STEPS,
@@ -22,6 +20,8 @@ import { useCms } from "@/src/lib/cmsStore";
 import { Link } from "@/src/lib/router";
 import {
   BarsIcon,
+  CurvedAnnotationArrow,
+  LivePingDot,
   PulseTargetIcon,
   RocketIcon,
   ShieldIcon,
@@ -30,6 +30,14 @@ import {
 import { HeroBackground } from "@/src/components/HeroBackground";
 import { MediaGuard } from "@/src/components/MediaGuard";
 import { RevealBounce, ScrollScale } from "@/src/components/Motion";
+import { PlatformBadgeChips, PlatformStrip } from "@/src/components/PlatformIcons";
+import { FounderSection } from "@/src/components/FounderSection";
+import { FaqSection } from "@/src/components/FaqSection";
+
+const ASSET_3D_CHART = "/src/assets/images/hero_growth_chart_1798372714060.jpg";
+const ASSET_3D_TARGET = "/src/assets/images/hero_target_roas_1798372715525.jpg";
+const ASSET_3D_ROCKET = "/src/assets/images/hero_rocket_scale_1798372714010.jpg";
+const ASSET_3D_MEGAPHONE = "/src/assets/images/process_megaphone_ads_1798372713417.jpg";
 
 const HERO_FEATURES = [
   {
@@ -57,6 +65,7 @@ const FLOW_CARDS = [
     title: "Case Studies",
     desc: "Verified ad accounts, strategy, and real ROAS.",
     Icon: BarsIcon,
+    img: ASSET_3D_CHART,
   },
   {
     href: "/about",
@@ -64,6 +73,7 @@ const FLOW_CARDS = [
     title: "About Me",
     desc: "My 8-year journey, degree, and paid media expertise.",
     Icon: PulseTargetIcon,
+    img: ASSET_3D_TARGET,
   },
   {
     href: "/certificates",
@@ -71,6 +81,7 @@ const FLOW_CARDS = [
     title: "Certificates",
     desc: "26+ official Meta, Google, and TikTok certifications.",
     Icon: ShieldIcon,
+    img: ASSET_3D_MEGAPHONE,
   },
   {
     href: "/charges",
@@ -78,6 +89,7 @@ const FLOW_CARDS = [
     title: "Charges",
     desc: "Clear monthly & quarterly 1-on-1 consulting.",
     Icon: RocketIcon,
+    img: ASSET_3D_ROCKET,
   },
 ];
 
@@ -87,7 +99,6 @@ export function HomePage() {
   const [selectedDay, setSelectedDay] = useState("Tomorrow");
   const [selectedTime, setSelectedTime] = useState("03:00 PM PKT");
   const [slotConfirmed, setSlotConfirmed] = useState(false);
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const videoReviews = reviews.filter((r) => r.type === "video");
   const textReviews = reviews.filter((r) => r.type === "text");
@@ -105,43 +116,91 @@ export function HomePage() {
   return (
     <main className="bg-intrax-grid">
       {/* HERO */}
-      <section className="relative pt-6 pb-8 sm:pt-10 sm:pb-12 bg-white overflow-hidden">
+      <section className="relative pt-4 pb-5 sm:pt-7 sm:pb-7 bg-white overflow-hidden">
         <HeroBackground />
+        {/* Floating branded 3D studio visuals (desktop) */}
+        <div className="hidden xl:block absolute left-[2%] top-[18%] w-32 h-32 pointer-events-none select-none z-[1] tc-float-3d">
+          <img
+            src={ASSET_3D_TARGET}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-contain mix-blend-multiply tc-halo"
+          />
+        </div>
+        <div className="hidden xl:block absolute right-[2%] top-[14%] w-36 h-36 pointer-events-none select-none z-[1] tc-float-3d-alt">
+          <img
+            src={ASSET_3D_CHART}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-contain mix-blend-multiply tc-halo"
+          />
+        </div>
+
         <div className="relative z-10 max-w-container mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <RevealBounce>
-            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200 font-display text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-accent">
-              <span className="w-1.5 h-1.5 rounded-full bg-brand-accent animate-pulse" />
-              {profile.role} · {profile.experienceYears} Years Exp
-            </span>
-          </RevealBounce>
+          <div className="tc-fade-up inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/95 border border-blue-200/90 shadow-[0_8px_22px_-8px_rgba(8,108,232,0.22)] font-display text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-accent">
+            <LivePingDot />
+            {profile.role} · {profile.experienceYears} Years Exp
+          </div>
 
-          <RevealBounce delayMs={60}>
-            <h1 className="font-display font-black uppercase text-[30px] sm:text-5xl lg:text-[62px] leading-[1.05] tracking-tight text-brand-ink max-w-5xl mx-auto mt-4">
-              Scaling E-commerce Brands With{" "}
-              <span className="text-blue-gradient">Profitable Ads</span> &amp;{" "}
-              <span className="text-blue-gradient">Strategy.</span>
+          <div className="relative max-w-5xl mx-auto mt-4">
+            <h1 className="font-display font-black uppercase text-[30px] sm:text-5xl lg:text-[62px] leading-[1.05] tracking-tight text-brand-ink">
+              <span className="block overflow-hidden">
+                <span className="block tc-rise">Scaling E-commerce Brands With</span>
+              </span>
+              <span className="block overflow-hidden">
+                <span className="inline-block tc-rise" style={{ animationDelay: "90ms" }}>
+                  <span className="relative inline-block text-blue-gradient">
+                    Profitable Ads
+                    <span
+                      aria-hidden="true"
+                      className="tc-grow-x absolute left-0 right-0 -bottom-1 h-[5px] sm:h-[7px] rounded-full bg-gradient-to-r from-[#086CE8] to-[#0B8FF3] opacity-35"
+                    />
+                  </span>{" "}
+                  &amp; <span className="text-blue-gradient">Strategy.</span>
+                </span>
+              </span>
             </h1>
-          </RevealBounce>
 
-          <RevealBounce delayMs={120}>
-            <p className="mt-3.5 text-sm sm:text-base lg:text-lg text-brand-body max-w-2xl mx-auto leading-relaxed">
-              I&apos;m <strong className="font-semibold text-brand-ink">{profile.name}</strong> —{" "}
-              {profile.role} with {profile.experienceYears} years of hands-on experience managing
-              Meta, TikTok, Google &amp; Snapchat Ads.
-            </p>
-          </RevealBounce>
+            {/* Editorial curved arrow annotation */}
+            <div className="hidden lg:flex flex-col items-center absolute -right-4 xl:-right-2 -top-11 rotate-6 pointer-events-none select-none tc-fade-up" style={{ animationDelay: "280ms" }}>
+              <span className="font-display font-bold text-[11px] uppercase tracking-wider text-brand-accent bg-blue-50/90 border border-blue-200 px-2.5 py-0.5 rounded-full shadow-sm">
+                Verified ROAS
+              </span>
+              <CurvedAnnotationArrow className="w-12 h-8 -mt-0.5 -ml-6" />
+            </div>
+          </div>
+
+          <p
+            className="tc-fade-up mt-4 text-sm sm:text-base lg:text-lg text-brand-body max-w-2xl mx-auto leading-relaxed"
+            style={{ animationDelay: "160ms" }}
+          >
+            I&apos;m <strong className="font-semibold text-brand-ink">{profile.name}</strong> —{" "}
+            {profile.role} with {profile.experienceYears} years of hands-on experience managing
+            Meta, TikTok, Google &amp; Snapchat Ads.
+          </p>
+
+          <div className="tc-fade-up mt-5" style={{ animationDelay: "200ms" }}>
+            <PlatformBadgeChips />
+          </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 mt-6 sm:mt-8 text-left">
             {HERO_FEATURES.map((feat, idx) => (
               <RevealBounce key={idx} delayMs={idx * 75}>
-                <div className="h-full relative glass-card rounded-2xl p-4 sm:p-5 bounce-card overflow-hidden">
-                  <div className="absolute right-3 top-3 opacity-[0.06] scale-150 pointer-events-none">
-                    <feat.Icon className="w-10 h-10" />
+                <div className="h-full relative glass-card rounded-2xl p-4 sm:p-5 bounce-card overflow-hidden group">
+                  <div className="tc-halftone absolute right-0 top-0 w-24 h-24 opacity-45 rounded-bl-3xl pointer-events-none" />
+                  <div className="absolute right-2.5 top-2.5 opacity-[0.09] scale-125 pointer-events-none transition-transform duration-500 group-hover:scale-150 group-hover:rotate-6">
+                    <feat.Icon className="w-11 h-11" />
                   </div>
-                  <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center mb-3">
-                    <feat.Icon className="w-5 h-5" />
+                  <div className="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-50 to-sky-100/80 border border-blue-200/90 shadow-[0_6px_16px_-6px_rgba(8,108,232,0.28)] flex items-center justify-center mb-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105">
+                    <feat.Icon className="w-6 h-6" />
                   </div>
-                  <p className="text-xs sm:text-sm text-brand-body leading-relaxed">{feat.text}</p>
+                  <p className="relative text-xs sm:text-sm text-brand-body leading-relaxed">
+                    {feat.text}
+                  </p>
                 </div>
               </RevealBounce>
             ))}
@@ -158,7 +217,7 @@ export function HomePage() {
               </Link>
               <Link
                 href="/charges"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white/90 border border-slate-300 hover:border-brand-accent font-display text-xs sm:text-sm font-semibold uppercase tracking-wider text-brand-ink transition-all hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#F2F7FF] hover:bg-blue-100/80 font-display text-xs sm:text-sm font-semibold uppercase tracking-wider text-brand-accent transition-all hover:-translate-y-0.5"
               >
                 See Charges &amp; Packages
               </Link>
@@ -167,8 +226,11 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* OFFICIAL PLATFORM STRIP */}
+      <PlatformStrip />
+
       {/* MARQUEE STRIP */}
-      <div className="bg-[#F8FAFC] py-2.5 overflow-hidden">
+      <div className="bg-[#F5F9FF] py-2 overflow-hidden">
         <div className="marquee-track">
           {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
             <span
@@ -200,24 +262,32 @@ export function HomePage() {
                 <Link
                   key={card.href}
                   href={card.href}
-                  className="group glass-card rounded-2xl p-4 sm:p-5 min-h-[168px] sm:min-h-[185px] flex flex-col justify-start gap-5 bounce-card relative"
+                  className="group glass-card rounded-2xl p-4 sm:p-5 min-h-[178px] sm:min-h-[195px] flex flex-col justify-between gap-4 bounce-card relative overflow-hidden"
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center">
-                      <card.Icon className="w-5 h-5" />
+                  <div className="tc-halftone absolute right-0 bottom-0 w-24 h-24 opacity-35 pointer-events-none" />
+                  <div className="flex items-center justify-between relative z-10">
+                    <span className="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-50 to-sky-100/80 border border-blue-200/90 flex items-center justify-center shadow-[0_6px_14px_-6px_rgba(8,108,232,0.28)] transition-transform duration-300 group-hover:scale-105">
+                      <card.Icon className="w-6 h-6" />
                     </span>
-                    <span className="text-[11px] font-display font-semibold text-brand-muted">
+                    <span className="text-[11px] font-display font-bold text-brand-accent/70 bg-blue-50 border border-blue-100 px-2 py-0.5 rounded-full">
                       {card.num}
                     </span>
                   </div>
-                  <div>
-                    <h3 className="font-display font-semibold uppercase text-lg text-brand-ink">
+                  <div className="relative z-10 pr-14">
+                    <h3 className="font-display font-semibold uppercase text-lg text-brand-ink group-hover:text-brand-accent transition-colors">
                       {card.title}
                     </h3>
                     <p className="text-xs sm:text-sm text-brand-muted mt-1.5 leading-snug">
                       {card.desc}
                     </p>
                   </div>
+                  <img
+                    src={card.img}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    className="absolute -right-2 -bottom-2 w-20 h-20 object-contain mix-blend-multiply opacity-90 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6 pointer-events-none select-none"
+                  />
                 </Link>
               ))}
             </div>
@@ -355,7 +425,7 @@ export function HomePage() {
 
       {/* CLIENT REVIEWS */}
       <ScrollScale>
-        <section id="reviews" className="py-5 sm:py-7 bg-[#F8FAFC]/70">
+        <section id="reviews" className="py-4 sm:py-6 bg-[#F5F9FF]/70">
           <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
             <RevealBounce className="text-center max-w-2xl mx-auto">
               <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 font-display text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-accent">
@@ -483,9 +553,19 @@ export function HomePage() {
               </p>
             </RevealBounce>
 
-            <div className="relative max-w-4xl mx-auto glass-card rounded-3xl p-5 sm:p-8 bg-intrax-grid">
-              <div className="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-14 h-14 rotate-45 rounded-2xl bg-white border-2 border-brand-accent shadow-lg items-center justify-center mg-icon-bob">
-                <span className="-rotate-45 font-display font-bold text-base text-brand-ink">
+            <div className="relative max-w-4xl mx-auto glass-card rounded-3xl p-5 sm:p-8 bg-intrax-grid overflow-hidden">
+              <div className="tc-halftone absolute -left-2 -top-2 w-32 h-32 opacity-40 pointer-events-none" />
+              <div className="tc-halftone absolute -right-2 -bottom-2 w-32 h-32 opacity-40 pointer-events-none" />
+              <img
+                src={ASSET_3D_MEGAPHONE}
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                className="hidden sm:block absolute -right-6 -top-6 w-28 h-28 object-contain mix-blend-multiply opacity-25 pointer-events-none select-none tc-float-3d"
+              />
+              <div className="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-16 h-16 rotate-45 rounded-2xl bg-white border-2 border-brand-accent shadow-[0_14px_30px_-8px_rgba(8,108,232,0.4)] items-center justify-center mg-icon-bob">
+                <span className="absolute inset-0 rounded-2xl border border-brand-accent tc-ping-ring pointer-events-none" />
+                <span className="-rotate-45 font-display font-bold text-lg text-brand-ink">
                   F<span className="text-blue-gradient">A</span>
                 </span>
               </div>
@@ -516,12 +596,15 @@ export function HomePage() {
         </section>
       </ScrollScale>
 
+      {/* MEET THE FOUNDER */}
+      <FounderSection />
+
       {/* MEETING CONSULTATION */}
       <ScrollScale>
-        <section id="meeting" className="py-5 sm:py-7 bg-[#F8FAFC]/70">
+        <section id="meeting" className="py-4 sm:py-6 bg-[#F5F9FF]/60">
           <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-5xl mx-auto glass-card rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-              <div className="lg:col-span-6 p-5 sm:p-8 space-y-3.5 border-b lg:border-b-0 lg:border-r border-slate-200">
+              <div className="lg:col-span-6 p-5 sm:p-7 space-y-3.5 bg-white">
                 <span className="font-display text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-accent">
                   Strategy Consultation
                 </span>
@@ -541,6 +624,22 @@ export function HomePage() {
                     <Calendar className="w-4 h-4 text-brand-accent shrink-0 mg-icon-bob" />
                     <span>Google Meet / WhatsApp ({profile.phone})</span>
                   </div>
+                </div>
+                <div className="pt-2 flex flex-col gap-1.5">
+                  <Link
+                    href="/ai-tools"
+                    className="inline-flex items-center gap-1.5 text-xs font-display font-semibold text-brand-accent hover:underline"
+                  >
+                    Try AI Ad Audit &amp; Hook Lab
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                  <Link
+                    href="/workspace"
+                    className="inline-flex items-center gap-1.5 text-xs font-display font-semibold text-brand-ink/80 hover:text-brand-accent hover:underline"
+                  >
+                    Open Google Workspace Hub (Drive, Sheets, Calendar, Meet &amp; Gmail)
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
                 </div>
               </div>
 
@@ -597,21 +696,31 @@ export function HomePage() {
                 </div>
 
                 {slotConfirmed ? (
-                  <div className="rounded-2xl bg-blue-50 border border-blue-200 p-3.5 text-xs sm:text-sm text-brand-ink space-y-1.5">
+                  <div className="rounded-2xl bg-blue-50 border border-blue-200 p-3.5 text-xs sm:text-sm text-brand-ink space-y-2">
                     <div className="flex items-center gap-2 font-display font-semibold text-brand-accent">
                       <CheckCircle2 className="w-4 h-4 shrink-0" />
                       Slot Selected: {selectedDay} at {selectedTime}
                     </div>
-                    <a
-                      href={`${profile.whatsapp}?text=${encodeURIComponent(
-                        `Hi Faizan, I would like to book a 30-min strategy session for ${selectedDay} at ${selectedTime}.`
-                      )}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-display font-semibold uppercase tracking-wider text-brand-accent underline"
-                    >
-                      Confirm Instantly on WhatsApp ({profile.phone}) ↗
-                    </a>
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+                      <a
+                        href={`${profile.whatsapp}?text=${encodeURIComponent(
+                          `Hi Faizan, I would like to book a 30-min strategy session for ${selectedDay} at ${selectedTime}.`
+                        )}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-display font-semibold uppercase tracking-wider text-brand-accent underline"
+                      >
+                        Confirm on WhatsApp ↗
+                      </a>
+                      <Link
+                        href={`/workspace?tab=calendar&day=${encodeURIComponent(
+                          selectedDay
+                        )}&time=${encodeURIComponent(selectedTime)}`}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-accent text-white text-xs font-display font-semibold hover:bg-blue-700 transition-colors w-fit"
+                      >
+                        Add to Google Calendar →
+                      </Link>
+                    </div>
                   </div>
                 ) : (
                   <button
@@ -629,46 +738,7 @@ export function HomePage() {
       </ScrollScale>
 
       {/* FAQ */}
-      <ScrollScale>
-        <section id="faqs" className="py-5 sm:py-7">
-          <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-            <RevealBounce className="text-center mb-5 sm:mb-6">
-              <h2 className="font-display font-extrabold uppercase text-2xl sm:text-4xl text-brand-ink">
-                Quick <span className="text-blue-gradient">Answers</span>
-              </h2>
-            </RevealBounce>
-
-            <div className="max-w-3xl mx-auto space-y-2.5">
-              {FAQS.map((item, idx) => {
-                const open = openFaq === idx;
-                return (
-                  <div key={item.q} className="glass-card rounded-2xl overflow-hidden bounce-card">
-                    <button
-                      type="button"
-                      onClick={() => setOpenFaq(open ? null : idx)}
-                      className="w-full px-4 sm:px-5 py-3.5 text-left flex items-center justify-between gap-4"
-                    >
-                      <span className="font-display font-semibold text-sm sm:text-base text-brand-ink">
-                        {item.q}
-                      </span>
-                      <ChevronDown
-                        className={`w-4 h-4 text-brand-accent shrink-0 transition-transform duration-300 ${
-                          open ? "rotate-180" : ""
-                        }`}
-                      />
-                    </button>
-                    {open && (
-                      <div className="px-4 sm:px-5 pb-3.5 text-xs sm:text-sm text-brand-body leading-relaxed border-t border-slate-100 pt-2.5">
-                        {item.a}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-      </ScrollScale>
+      <FaqSection />
 
       {/* WARRANTIES */}
       <ScrollScale>
@@ -708,7 +778,7 @@ export function HomePage() {
           onClick={() => setActiveVideo(null)}
         >
           <div
-            className="w-full max-w-xl bg-brand-ink text-white rounded-3xl border border-brand-accent p-5 sm:p-6 space-y-4 shadow-2xl"
+            className="tc-modal-open w-full max-w-xl bg-brand-ink text-white rounded-3xl border border-brand-accent p-5 sm:p-6 space-y-4 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
