@@ -171,18 +171,18 @@ export function HomePage() {
             <PlatformBadgeChips />
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 mt-4 sm:mt-8 text-left">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-4 sm:mt-8 text-left">
             {HERO_FEATURES.map((feat, idx) => (
               <RevealBounce key={idx} delayMs={idx * 75}>
-                <div className="h-full relative glass-card rounded-2xl p-3 sm:p-5 bounce-card overflow-hidden group">
-                  <div className="tc-halftone absolute right-0 top-0 w-16 h-16 sm:w-24 sm:h-24 opacity-45 rounded-bl-3xl pointer-events-none" />
-                  <div className="absolute right-2 top-2 sm:right-2.5 sm:top-2.5 opacity-[0.09] scale-100 sm:scale-125 pointer-events-none transition-transform duration-500 group-hover:scale-150 group-hover:rotate-6">
-                    <feat.Icon className="w-8 h-8 sm:w-11 sm:h-11" />
+                <div className="h-full relative glass-card rounded-2xl p-4 sm:p-5 bounce-card overflow-hidden group">
+                  <div className="tc-halftone absolute right-0 top-0 w-20 h-20 sm:w-24 sm:h-24 opacity-45 rounded-bl-3xl pointer-events-none" />
+                  <div className="absolute right-2.5 top-2.5 opacity-[0.09] scale-125 pointer-events-none transition-transform duration-500 group-hover:scale-150 group-hover:rotate-6">
+                    <feat.Icon className="w-10 h-10 sm:w-11 sm:h-11" />
                   </div>
-                  <div className="relative w-8 h-8 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-gradient-to-br from-blue-50 to-sky-100/80 border border-blue-200/90 shadow-[0_6px_16px_-6px_rgba(8,108,232,0.28)] flex items-center justify-center mb-2 sm:mb-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105">
-                    <feat.Icon className="w-4 h-4 sm:w-6 sm:h-6" />
+                  <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-blue-50 to-sky-100/80 border border-blue-200/90 shadow-[0_6px_16px_-6px_rgba(8,108,232,0.28)] flex items-center justify-center mb-2.5 sm:mb-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105">
+                    <feat.Icon className="w-5 h-5 sm:w-6 sm:h-6" />
                   </div>
-                  <p className="relative text-[10.5px] sm:text-sm text-brand-body leading-[1.42] sm:leading-relaxed">
+                  <p className="relative text-xs sm:text-sm text-brand-body leading-relaxed">
                     {feat.text}
                   </p>
                 </div>
@@ -227,6 +227,9 @@ export function HomePage() {
           ))}
         </div>
       </div>
+
+      {/* MEET THE FOUNDER */}
+      <FounderSection />
 
       {/* CONNECTED FLOW */}
       <section className="py-5 sm:py-7">
@@ -579,9 +582,6 @@ export function HomePage() {
           </div>
         </section>
       </ScrollScale>
-
-      {/* MEET THE FOUNDER */}
-      <FounderSection />
 
       {/* MEETING CONSULTATION */}
       <ScrollScale>

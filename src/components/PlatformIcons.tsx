@@ -7,7 +7,7 @@ interface IconProps {
 export const BRAND_3D_LOGOS = {
   facebook: "/images/logos-3d/facebook.png",
   google: "/images/logos-3d/google.png",
-  youtube: "/images/logos-3d/youtube.png",
+  youtube: "/images/logos-3d/youtube.png?v=2",
   instagram: "/images/logos-3d/instagram.png",
   shopify: "/images/logos-3d/shopify.png",
   metaAds: "/images/logos-3d/meta-ads.png",
@@ -19,52 +19,54 @@ function Logo3DImage({
   src,
   alt,
   className = "w-7 h-7",
+  eager = false,
 }: {
   src: string;
   alt: string;
   className?: string;
+  eager?: boolean;
 }) {
   return (
     <img
       src={src}
       alt={alt}
-      loading="lazy"
-      decoding="async"
+      loading={eager ? "eager" : "lazy"}
+      decoding={eager ? "sync" : "async"}
       className={`${className} object-contain select-none pointer-events-none shrink-0 drop-shadow-[0_6px_12px_rgba(8,108,232,0.18)]`}
     />
   );
 }
 
-export function Facebook3D({ className = "w-7 h-7" }: IconProps) {
-  return <Logo3DImage src={BRAND_3D_LOGOS.facebook} alt="Facebook" className={className} />;
+export function Facebook3D({ className = "w-7 h-7", eager = false }: IconProps & { eager?: boolean }) {
+  return <Logo3DImage src={BRAND_3D_LOGOS.facebook} alt="Facebook" className={className} eager={eager} />;
 }
 
-export function Google3D({ className = "w-7 h-7" }: IconProps) {
-  return <Logo3DImage src={BRAND_3D_LOGOS.google} alt="Google" className={className} />;
+export function Google3D({ className = "w-7 h-7", eager = false }: IconProps & { eager?: boolean }) {
+  return <Logo3DImage src={BRAND_3D_LOGOS.google} alt="Google" className={className} eager={eager} />;
 }
 
-export function YouTube3D({ className = "w-7 h-7" }: IconProps) {
-  return <Logo3DImage src={BRAND_3D_LOGOS.youtube} alt="YouTube" className={className} />;
+export function YouTube3D({ className = "w-7 h-7", eager = false }: IconProps & { eager?: boolean }) {
+  return <Logo3DImage src={BRAND_3D_LOGOS.youtube} alt="YouTube" className={className} eager={eager} />;
 }
 
-export function Instagram3D({ className = "w-7 h-7" }: IconProps) {
-  return <Logo3DImage src={BRAND_3D_LOGOS.instagram} alt="Instagram" className={className} />;
+export function Instagram3D({ className = "w-7 h-7", eager = false }: IconProps & { eager?: boolean }) {
+  return <Logo3DImage src={BRAND_3D_LOGOS.instagram} alt="Instagram" className={className} eager={eager} />;
 }
 
-export function Shopify3D({ className = "w-7 h-7" }: IconProps) {
-  return <Logo3DImage src={BRAND_3D_LOGOS.shopify} alt="Shopify" className={className} />;
+export function Shopify3D({ className = "w-7 h-7", eager = false }: IconProps & { eager?: boolean }) {
+  return <Logo3DImage src={BRAND_3D_LOGOS.shopify} alt="Shopify" className={className} eager={eager} />;
 }
 
-export function MetaAds3D({ className = "w-7 h-7" }: IconProps) {
-  return <Logo3DImage src={BRAND_3D_LOGOS.metaAds} alt="Meta Ads" className={className} />;
+export function MetaAds3D({ className = "w-7 h-7", eager = false }: IconProps & { eager?: boolean }) {
+  return <Logo3DImage src={BRAND_3D_LOGOS.metaAds} alt="Meta Ads" className={className} eager={eager} />;
 }
 
-export function GoogleAds3D({ className = "w-7 h-7" }: IconProps) {
-  return <Logo3DImage src={BRAND_3D_LOGOS.googleAds} alt="Google Ads" className={className} />;
+export function GoogleAds3D({ className = "w-7 h-7", eager = false }: IconProps & { eager?: boolean }) {
+  return <Logo3DImage src={BRAND_3D_LOGOS.googleAds} alt="Google Ads" className={className} eager={eager} />;
 }
 
-export function TikTok3D({ className = "w-7 h-7" }: IconProps) {
-  return <Logo3DImage src={BRAND_3D_LOGOS.tiktok} alt="TikTok" className={className} />;
+export function TikTok3D({ className = "w-7 h-7", eager = false }: IconProps & { eager?: boolean }) {
+  return <Logo3DImage src={BRAND_3D_LOGOS.tiktok} alt="TikTok" className={className} eager={eager} />;
 }
 
 export function MetaIcon({ className = "w-5 h-5" }: IconProps) {
@@ -134,13 +136,15 @@ const HERO_CHIPS = [
 
 export function PlatformBadgeChips({ className = "" }: { className?: string }) {
   return (
-    <div className={`flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 ${className}`}>
+    <div
+      className={`flex flex-nowrap items-center justify-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar max-w-full ${className}`}
+    >
       {HERO_CHIPS.map(({ label, Icon }) => (
         <span
           key={label}
-          className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-white shadow-[0_6px_18px_-10px_rgba(8,108,232,0.22)] font-display text-[10.5px] sm:text-[13px] font-semibold text-brand-ink transition-transform duration-300 hover:-translate-y-0.5"
+          className="inline-flex items-center gap-1 sm:gap-2 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full bg-white shadow-[0_6px_18px_-10px_rgba(8,108,232,0.22)] font-display text-[9.5px] sm:text-[13px] font-semibold text-brand-ink whitespace-nowrap shrink-0 transition-transform duration-300 hover:-translate-y-0.5"
         >
-          <Icon className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
+          <Icon className="w-3.5 h-3.5 sm:w-5 sm:h-5 shrink-0" eager />
           <span>{label}</span>
         </span>
       ))}
@@ -160,20 +164,22 @@ const STRIP_PLATFORMS = [
 ];
 
 export function PlatformStrip() {
+  const repeated = [...STRIP_PLATFORMS, ...STRIP_PLATFORMS];
   return (
-    <section aria-label="Advertising platforms" className="bg-white py-3 sm:py-3">
-      <div className="max-w-container mx-auto px-3 sm:px-6">
-        <div className="grid grid-cols-4 lg:flex lg:flex-wrap items-center justify-items-center lg:justify-between gap-x-2 sm:gap-x-6 gap-y-2.5 sm:gap-y-3">
-          {STRIP_PLATFORMS.map(({ label, Icon }) => (
-            <div
-              key={label}
-              className="group inline-flex flex-col sm:flex-row items-center gap-1 sm:gap-2 text-brand-ink font-display font-semibold text-[10px] sm:text-sm tracking-tight transition-transform duration-300 hover:-translate-y-0.5"
-            >
-              <Icon className="w-6 h-6 sm:w-7 sm:h-7 transition-transform duration-300 group-hover:scale-110" />
-              <span className="whitespace-nowrap">{label}</span>
-            </div>
-          ))}
-        </div>
+    <section
+      aria-label="Advertising platforms"
+      className="bg-white py-2.5 sm:py-3 overflow-hidden"
+    >
+      <div className="marquee-track flex items-center" style={{ animationDuration: "26s" }}>
+        {repeated.map(({ label, Icon }, idx) => (
+          <div
+            key={`${label}-${idx}`}
+            className="group inline-flex items-center gap-2 sm:gap-2.5 px-5 sm:px-8 shrink-0 text-brand-ink font-display font-semibold text-xs sm:text-sm tracking-tight"
+          >
+            <Icon className="w-6 h-6 sm:w-7 sm:h-7 transition-transform duration-300 group-hover:scale-110" eager />
+            <span className="whitespace-nowrap">{label}</span>
+          </div>
+        ))}
       </div>
     </section>
   );
