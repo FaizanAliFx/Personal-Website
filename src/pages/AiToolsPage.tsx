@@ -1,4 +1,4 @@
-import { type FormEvent, useRef, useState } from "react";
+import { type FormEvent, useEffect, useRef, useState } from "react";
 import {
   Check,
   Copy,
@@ -46,6 +46,48 @@ const STARTER_PROMPTS = [
 export function AiToolsPage() {
   const [activeTab, setActiveTab] = useState<AiTab>("audit");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [cooldownSec, setCooldownSec] = useState(0);
+
+  useEffect(() => {
+    if (cooldownSec <= 0) return;
+    const timer = window.setTimeout(() => setCooldownSec((prev) => Math.max(0, prev - 1)), 1000);
+    return () => window.clearTimeout(timer);
+  }, [cooldownSec]);
+
+  const parseAiResponse = async <T,>(res: Response, fallbackMsg: string): Promise<T> => {
+    const raw = await res.text();
+    let parsed: { error?: string } | T | null = null;
+    try {
+      parsed = raw ? (JSON.parse(raw) as { error?: string } | T) : null;
+    } catch {
+      parsed = null;
+    }
+
+    const rawLower = raw.toLowerCase();
+    const errText =
+      (parsed && typeof parsed === "object" && "error" in parsed && parsed.error) || raw || fallbackMsg;
+    const isRateLimited =
+      res.status === 429 ||
+      rawLower.includes("rate exceeded") ||
+      rawLower.includes("rate limit") ||
+      rawLower.includes("too many requests") ||
+      rawLower.includes("resource_exhausted");
+
+    if (!res.ok) {
+      if (isRateLimited) {
+        const retryHeader = Number(res.headers.get("Retry-After"));
+        const waitSec = Number.isFinite(retryHeader) && retryHeader > 0 ? Math.min(60, Math.ceil(retryHeader)) : 12;
+        setCooldownSec(waitSec);
+        throw new Error(`Too many requests right now. Please wait ${waitSec}s and try again.`);
+      }
+      throw new Error(typeof errText === "string" && errText.trim() ? errText.trim() : fallbackMsg);
+    }
+
+    if (!parsed) {
+      throw new Error(fallbackMsg);
+    }
+    return parsed as T;
+  };
 
   const copyText = async (key: string, text: string) => {
     try {
@@ -72,6 +114,7 @@ export function AiToolsPage() {
 
   const handleRunAudit = async (e: FormEvent) => {
     e.preventDefault();
+    if (auditLoading || cooldownSec > 0) return;
     setAuditLoading(true);
     setAuditError(null);
     try {
@@ -89,11 +132,8 @@ export function AiToolsPage() {
           challenge,
         }),
       });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data?.error || "Could not generate audit.");
-      }
-      setAuditResult(data as AdAuditResult);
+      const data = await parseAiResponse<AdAuditResult>(res, "Could not generate audit.");
+      setAuditResult(data);
     } catch (err) {
       setAuditError(err instanceof Error ? err.message : "Failed to run audit.");
     } finally {
@@ -131,6 +171,7 @@ export function AiToolsPage() {
 
   const handleGenerateCreative = async (e: FormEvent) => {
     e.preventDefault();
+    if (creativeLoading || cooldownSec > 0) return;
     setCreativeLoading(true);
     setCreativeError(null);
     try {
@@ -146,11 +187,8 @@ export function AiToolsPage() {
           offer,
         }),
       });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data?.error || "Could not generate creative brief.");
-      }
-      setCreativeResult(data as CreativeBriefResult);
+      const data = await parseAiResponse<CreativeBriefResult>(res, "Could not generate creative brief.");
+      setCreativeResult(data);
     } catch (err) {
       setCreativeError(err instanceof Error ? err.message : "Failed to generate ad pack.");
     } finally {
@@ -167,7 +205,7 @@ export function AiToolsPage() {
 
   const sendChatMessage = async (rawText: string) => {
     const text = rawText.trim();
-    if (!text || chatLoading) return;
+    if (!text || chatLoading || cooldownSec > 0) return;
 
     const userMsg: ChatMessage = {
       id: `u-${Date.now()}`,
@@ -190,10 +228,7 @@ export function AiToolsPage() {
           messages: nextHistory.map((m) => ({ role: m.role, text: m.text })),
         }),
       });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data?.error || "Could not get a reply.");
-      }
+      const data = await parseAiResponse<{ reply?: string }>(res, "Could not get a reply.");
       setMessages((prev) => [
         ...prev,
         { id: `a-${Date.now()}`, role: "assistant", text: String(data.reply || "") },
@@ -370,11 +405,15 @@ export function AiToolsPage() {
 
               <button
                 type="submit"
-                disabled={auditLoading}
+                disabled={auditLoading || cooldownSec > 0}
                 className="w-full py-3 rounded-full btn-personal-primary font-display text-xs font-semibold uppercase tracking-wider disabled:opacity-60 inline-flex items-center justify-center gap-2"
               >
                 <Sparkles className="w-4 h-4" />
-                {auditLoading ? "Analyzing Account..." : "Generate AI Audit"}
+                {auditLoading
+                  ? "Analyzing Account..."
+                  : cooldownSec > 0
+                  ? `Please wait ${cooldownSec}s...`
+                  : "Generate AI Audit"}
               </button>
             </form>
 
@@ -595,11 +634,15 @@ export function AiToolsPage() {
 
               <button
                 type="submit"
-                disabled={creativeLoading}
+                disabled={creativeLoading || cooldownSec > 0}
                 className="w-full py-3 rounded-full btn-personal-primary font-display text-xs font-semibold uppercase tracking-wider disabled:opacity-60 inline-flex items-center justify-center gap-2"
               >
                 <Wand2 className="w-4 h-4" />
-                {creativeLoading ? "Writing Ad Pack..." : "Generate Hooks & Copy"}
+                {creativeLoading
+                  ? "Writing Ad Pack..."
+                  : cooldownSec > 0
+                  ? `Please wait ${cooldownSec}s...`
+                  : "Generate Hooks & Copy"}
               </button>
             </form>
 
@@ -864,11 +907,11 @@ export function AiToolsPage() {
               />
               <button
                 type="submit"
-                disabled={chatLoading || !chatInput.trim()}
+                disabled={chatLoading || cooldownSec > 0 || !chatInput.trim()}
                 className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full btn-personal-primary font-display text-xs font-semibold uppercase tracking-wider disabled:opacity-50 shrink-0"
               >
                 <Send className="w-3.5 h-3.5" />
-                Send
+                {cooldownSec > 0 ? `${cooldownSec}s` : "Send"}
               </button>
             </form>
           </div>

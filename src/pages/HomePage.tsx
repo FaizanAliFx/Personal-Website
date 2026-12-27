@@ -118,27 +118,6 @@ export function HomePage() {
       {/* HERO */}
       <section className="relative pt-4 pb-5 sm:pt-7 sm:pb-7 bg-white overflow-hidden">
         <HeroBackground />
-        {/* Floating branded 3D studio visuals (desktop) */}
-        <div className="hidden xl:block absolute left-[2%] top-[18%] w-32 h-32 pointer-events-none select-none z-[1] tc-float-3d">
-          <img
-            src={ASSET_3D_TARGET}
-            alt=""
-            aria-hidden="true"
-            loading="lazy"
-            decoding="async"
-            className="w-full h-full object-contain mix-blend-multiply tc-halo"
-          />
-        </div>
-        <div className="hidden xl:block absolute right-[2%] top-[14%] w-36 h-36 pointer-events-none select-none z-[1] tc-float-3d-alt">
-          <img
-            src={ASSET_3D_CHART}
-            alt=""
-            aria-hidden="true"
-            loading="lazy"
-            decoding="async"
-            className="w-full h-full object-contain mix-blend-multiply tc-halo"
-          />
-        </div>
 
         <div className="relative z-10 max-w-container mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="tc-fade-up inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/95 border border-blue-200/90 shadow-[0_8px_22px_-8px_rgba(8,108,232,0.22)] font-display text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-accent">

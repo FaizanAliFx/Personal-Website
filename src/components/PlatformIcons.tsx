@@ -129,7 +129,7 @@ const HERO_CHIPS = [
   { label: "Meta Ads", Icon: MetaAds3D },
   { label: "Google Ads", Icon: GoogleAds3D },
   { label: "YouTube Ads", Icon: YouTube3D },
-  { label: "Creative strategy", Icon: CreativePaletteIcon },
+  { label: "TikTok Ads", Icon: TikTok3D },
 ];
 
 export function PlatformBadgeChips({ className = "" }: { className?: string }) {

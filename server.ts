@@ -26,21 +26,112 @@ function getAiClient(): GoogleGenAI {
   });
 }
 
-function mapAiError(err: unknown): { status: number; message: string } {
+const CACHE_TTL_MS = 5 * 60 * 1000;
+const CACHE_MAX_ENTRIES = 60;
+const responseCache = new Map<string, { expiresAt: number; payload: unknown }>();
+const inFlightRequests = new Map<string, Promise<unknown>>();
+
+function getCachedResponse<T>(key: string): T | null {
+  const entry = responseCache.get(key);
+  if (!entry) return null;
+  if (Date.now() > entry.expiresAt) {
+    responseCache.delete(key);
+    return null;
+  }
+  return entry.payload as T;
+}
+
+function setCachedResponse(key: string, payload: unknown): void {
+  if (responseCache.size >= CACHE_MAX_ENTRIES) {
+    const oldestKey = responseCache.keys().next().value;
+    if (oldestKey) responseCache.delete(oldestKey);
+  }
+  responseCache.set(key, { expiresAt: Date.now() + CACHE_TTL_MS, payload });
+}
+
+function isRateLimitError(err: unknown): boolean {
+  const anyErr = err as { status?: number; statusCode?: number; message?: string };
+  const status = anyErr?.statusCode || anyErr?.status || 0;
+  const msg = String(anyErr?.message || "").toLowerCase();
+  return (
+    status === 429 ||
+    msg.includes("resource_exhausted") ||
+    msg.includes("rate exceeded") ||
+    msg.includes("rate limit") ||
+    msg.includes("too many requests") ||
+    msg.includes("quota")
+  );
+}
+
+function isTransientError(err: unknown): boolean {
+  const anyErr = err as { status?: number; statusCode?: number; message?: string };
+  const status = anyErr?.statusCode || anyErr?.status || 0;
+  return isRateLimitError(err) || status === 503 || status === 504;
+}
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function runWithRetry<T>(fn: () => Promise<T>, maxRetries = 2): Promise<T> {
+  let lastError: unknown;
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    try {
+      return await fn();
+    } catch (err) {
+      lastError = err;
+      if (attempt < maxRetries && isTransientError(err)) {
+        const baseDelay = isRateLimitError(err) ? 1100 * 2 ** attempt : 600 * 2 ** attempt;
+        const jitter = Math.floor(Math.random() * 350);
+        await sleep(baseDelay + jitter);
+        continue;
+      }
+      throw err;
+    }
+  }
+  throw lastError;
+}
+
+async function runDeduped<T>(key: string, fn: () => Promise<T>): Promise<T> {
+  const cached = getCachedResponse<T>(key);
+  if (cached !== null) return cached;
+
+  const existing = inFlightRequests.get(key);
+  if (existing) return existing as Promise<T>;
+
+  const promise = runWithRetry(fn)
+    .then((result) => {
+      setCachedResponse(key, result);
+      return result;
+    })
+    .finally(() => {
+      inFlightRequests.delete(key);
+    });
+
+  inFlightRequests.set(key, promise);
+  return promise;
+}
+
+function mapAiError(err: unknown): { status: number; message: string; retryAfterSec?: number } {
   const anyErr = err as { status?: number; statusCode?: number; message?: string };
   const rawStatus = anyErr?.statusCode || anyErr?.status || 500;
   const rawMessage = anyErr?.message || "AI request failed. Please try again.";
 
-  if (rawStatus === 403 || rawMessage.includes("PERMISSION_DENIED") || rawMessage.includes("API_KEY_INVALID")) {
+  if (
+    rawStatus === 403 ||
+    rawMessage.includes("PERMISSION_DENIED") ||
+    rawMessage.includes("API_KEY_INVALID")
+  ) {
     return {
       status: 403,
       message: "Please check your Gemini API key in Settings > Secrets and try again.",
     };
   }
-  if (rawStatus === 429 || rawMessage.includes("RESOURCE_EXHAUSTED")) {
+  if (isRateLimitError(err)) {
     return {
       status: 429,
-      message: "AI rate limit reached. Please wait a moment and try again.",
+      retryAfterSec: 12,
+      message: "Too many requests right now. Please wait a few seconds and try again.",
     };
   }
   return {
@@ -97,75 +188,84 @@ async function startServer() {
         `Ground recommendations in real unit economics (break-even ROAS = 1 / grossMarginDecimal when margin is provided), creative testing velocity, funnel bottlenecks, and practical media buying.`,
       ].join("\n");
 
-      const interaction = await ai.interactions.create({
-        model: MODEL_TEXT,
-        system_instruction:
-          "You are a senior performance marketer and creative strategist specializing in Meta, TikTok, Google, and Snapchat Ads. Be sharp, realistic, and grounded in unit economics—no fluff.",
-        input: prompt,
-        store: false,
-        response_format: {
-          type: "text",
-          mime_type: "application/json",
-          schema: {
-            type: "object",
-            properties: {
-              healthScore: {
-                type: "integer",
-                description: "Estimated account readiness score from 1 to 100.",
-              },
-              breakEvenNote: {
-                type: "string",
-                description: "Short note explaining break-even ROAS or margin target.",
-              },
-              summary: {
-                type: "string",
-                description: "2-3 sentence executive diagnosis.",
-              },
-              quickWins: {
-                type: "array",
-                items: { type: "string" },
-                description: "Exactly 3 immediate high-impact actions.",
-              },
-              creativeAngles: {
-                type: "array",
-                items: {
-                  type: "object",
-                  properties: {
-                    title: { type: "string" },
-                    hook: { type: "string" },
-                    format: { type: "string" },
-                  },
-                  required: ["title", "hook", "format"],
+      const cacheKey = `audit:${prompt.toLowerCase()}`;
+      const parsed = await runDeduped(cacheKey, async () => {
+        const interaction = await ai.interactions.create({
+          model: MODEL_TEXT,
+          system_instruction:
+            "You are a senior performance marketer and creative strategist specializing in Meta, TikTok, Google, and Snapchat Ads. Be sharp, realistic, and grounded in unit economics—no fluff.",
+          input: prompt,
+          store: false,
+          response_format: {
+            type: "text",
+            mime_type: "application/json",
+            schema: {
+              type: "object",
+              properties: {
+                healthScore: {
+                  type: "integer",
+                  description: "Estimated account readiness score from 1 to 100.",
                 },
-                description: "Exactly 3 ad creative angles to test.",
+                breakEvenNote: {
+                  type: "string",
+                  description: "Short note explaining break-even ROAS or margin target.",
+                },
+                summary: {
+                  type: "string",
+                  description: "2-3 sentence executive diagnosis.",
+                },
+                quickWins: {
+                  type: "array",
+                  items: { type: "string" },
+                  description: "Exactly 3 immediate high-impact actions.",
+                },
+                creativeAngles: {
+                  type: "array",
+                  items: {
+                    type: "object",
+                    properties: {
+                      title: { type: "string" },
+                      hook: { type: "string" },
+                      format: { type: "string" },
+                    },
+                    required: ["title", "hook", "format"],
+                  },
+                  description: "Exactly 3 ad creative angles to test.",
+                },
+                thirtyDayPlan: {
+                  type: "array",
+                  items: { type: "string" },
+                  description: "3-4 phased milestones for the next 30 days.",
+                },
               },
-              thirtyDayPlan: {
-                type: "array",
-                items: { type: "string" },
-                description: "3-4 phased milestones for the next 30 days.",
-              },
+              required: [
+                "healthScore",
+                "breakEvenNote",
+                "summary",
+                "quickWins",
+                "creativeAngles",
+                "thirtyDayPlan",
+              ],
             },
-            required: [
-              "healthScore",
-              "breakEvenNote",
-              "summary",
-              "quickWins",
-              "creativeAngles",
-              "thirtyDayPlan",
-            ],
           },
-        },
+        });
+        const result = parseJsonSafe<Record<string, unknown> | null>(interaction.output_text, null);
+        if (!result) {
+          const formatErr = new Error("Received an unexpected response format. Please retry.") as Error & {
+            statusCode?: number;
+          };
+          formatErr.statusCode = 502;
+          throw formatErr;
+        }
+        return result;
       });
-
-      const parsed = parseJsonSafe(interaction.output_text, null);
-      if (!parsed) {
-        res.status(502).json({ error: "Received an unexpected response format. Please retry." });
-        return;
-      }
 
       res.json(parsed);
     } catch (err) {
       const mapped = mapAiError(err);
+      if (mapped.retryAfterSec) {
+        res.setHeader("Retry-After", String(mapped.retryAfterSec));
+      }
       res.status(mapped.status).json({ error: mapped.message });
     }
   });
@@ -198,70 +298,79 @@ async function startServer() {
         `- Offer / Angle: ${String(offer).slice(0, 200) || "Strong value proposition"}`,
       ].join("\n");
 
-      const interaction = await ai.interactions.create({
-        model: MODEL_TEXT,
-        system_instruction:
-          "You are an expert direct-response ad copywriter and creative strategist. Write crisp, scroll-stopping hooks, primary ad copy, headlines, and a short UGC video script tailored to the specified platform.",
-        input: prompt,
-        store: false,
-        response_format: {
-          type: "text",
-          mime_type: "application/json",
-          schema: {
-            type: "object",
-            properties: {
-              hooks: {
-                type: "array",
-                items: { type: "string" },
-                description: "5 short scroll-stopping opening hooks.",
-              },
-              primaryTexts: {
-                type: "array",
-                items: {
+      const cacheKey = `creative:${prompt.toLowerCase()}`;
+      const parsed = await runDeduped(cacheKey, async () => {
+        const interaction = await ai.interactions.create({
+          model: MODEL_TEXT,
+          system_instruction:
+            "You are an expert direct-response ad copywriter and creative strategist. Write crisp, scroll-stopping hooks, primary ad copy, headlines, and a short UGC video script tailored to the specified platform.",
+          input: prompt,
+          store: false,
+          response_format: {
+            type: "text",
+            mime_type: "application/json",
+            schema: {
+              type: "object",
+              properties: {
+                hooks: {
+                  type: "array",
+                  items: { type: "string" },
+                  description: "5 short scroll-stopping opening hooks.",
+                },
+                primaryTexts: {
+                  type: "array",
+                  items: {
+                    type: "object",
+                    properties: {
+                      angle: { type: "string" },
+                      copy: { type: "string" },
+                    },
+                    required: ["angle", "copy"],
+                  },
+                  description: "3 distinct primary ad copy variations.",
+                },
+                headlines: {
+                  type: "array",
+                  items: { type: "string" },
+                  description: "5 punchy ad headlines (under 10 words each).",
+                },
+                videoScript: {
                   type: "object",
                   properties: {
-                    angle: { type: "string" },
-                    copy: { type: "string" },
+                    hook: { type: "string" },
+                    problem: { type: "string" },
+                    proof: { type: "string" },
+                    cta: { type: "string" },
                   },
-                  required: ["angle", "copy"],
+                  required: ["hook", "problem", "proof", "cta"],
                 },
-                description: "3 distinct primary ad copy variations.",
-              },
-              headlines: {
-                type: "array",
-                items: { type: "string" },
-                description: "5 punchy ad headlines (under 10 words each).",
-              },
-              videoScript: {
-                type: "object",
-                properties: {
-                  hook: { type: "string" },
-                  problem: { type: "string" },
-                  proof: { type: "string" },
-                  cta: { type: "string" },
+                ctaOptions: {
+                  type: "array",
+                  items: { type: "string" },
+                  description: "3 recommended call-to-action phrases.",
                 },
-                required: ["hook", "problem", "proof", "cta"],
               },
-              ctaOptions: {
-                type: "array",
-                items: { type: "string" },
-                description: "3 recommended call-to-action phrases.",
-              },
+              required: ["hooks", "primaryTexts", "headlines", "videoScript", "ctaOptions"],
             },
-            required: ["hooks", "primaryTexts", "headlines", "videoScript", "ctaOptions"],
           },
-        },
+        });
+        const result = parseJsonSafe<Record<string, unknown> | null>(interaction.output_text, null);
+        if (!result) {
+          const formatErr = new Error("Received an unexpected response format. Please retry.") as Error & {
+            statusCode?: number;
+          };
+          formatErr.statusCode = 502;
+          throw formatErr;
+        }
+        return result;
       });
-
-      const parsed = parseJsonSafe(interaction.output_text, null);
-      if (!parsed) {
-        res.status(502).json({ error: "Received an unexpected response format. Please retry." });
-        return;
-      }
 
       res.json(parsed);
     } catch (err) {
       const mapped = mapAiError(err);
+      if (mapped.retryAfterSec) {
+        res.setHeader("Retry-After", String(mapped.retryAfterSec));
+      }
       res.status(mapped.status).json({ error: mapped.message });
     }
   });
@@ -303,13 +412,15 @@ async function startServer() {
         };
       });
 
-      const interaction = await ai.interactions.create({
-        model: MODEL_TEXT,
-        system_instruction:
-          "You are a concise, senior performance marketing & creative strategy advisor for ecommerce brands across Meta, TikTok, Google, and Snapchat Ads. Reply clearly in plain text (short paragraphs or numbered bullets, no excessive hype). Match the user's language (English or Roman Urdu). Focus on practical paid media, unit economics, CRO, and creative testing advice.",
-        input: inputSteps,
-        store: false,
-      });
+      const interaction = await runWithRetry(() =>
+        ai.interactions.create({
+          model: MODEL_TEXT,
+          system_instruction:
+            "You are a concise, senior performance marketing & creative strategy advisor for ecommerce brands across Meta, TikTok, Google, and Snapchat Ads. Reply clearly in plain text (short paragraphs or numbered bullets, no excessive hype). Match the user's language (English or Roman Urdu). Focus on practical paid media, unit economics, CRO, and creative testing advice.",
+          input: inputSteps,
+          store: false,
+        })
+      );
 
       const reply = interaction.output_text?.trim();
       if (!reply) {
@@ -320,6 +431,9 @@ async function startServer() {
       res.json({ reply });
     } catch (err) {
       const mapped = mapAiError(err);
+      if (mapped.retryAfterSec) {
+        res.setHeader("Retry-After", String(mapped.retryAfterSec));
+      }
       res.status(mapped.status).json({ error: mapped.message });
     }
   });

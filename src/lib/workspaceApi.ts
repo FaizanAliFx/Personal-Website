@@ -7,7 +7,23 @@ export class WorkspaceApiError extends Error {
   }
 }
 
-async function apiFetch<T>(url: string, token: string, init: RequestInit = {}): Promise<T> {
+function isWorkspaceRateLimited(status: number, message: string): boolean {
+  const lower = message.toLowerCase();
+  return (
+    status === 429 ||
+    lower.includes("rate exceeded") ||
+    lower.includes("rate limit") ||
+    lower.includes("quota exceeded") ||
+    lower.includes("user-rate limit")
+  );
+}
+
+async function apiFetch<T>(
+  url: string,
+  token: string,
+  init: RequestInit = {},
+  attempt = 0
+): Promise<T> {
   const headers = new Headers(init.headers);
   headers.set("Authorization", `Bearer ${token}`);
   if (init.body && !(init.body instanceof FormData) && !headers.has("Content-Type")) {
@@ -18,14 +34,27 @@ async function apiFetch<T>(url: string, token: string, init: RequestInit = {}): 
   if (!res.ok) {
     let message = `Request failed (${res.status})`;
     try {
-      const errBody = await res.json();
-      if (errBody?.error?.message) {
-        message = errBody.error.message;
+      const text = await res.text();
+      if (text) {
+        const errBody = JSON.parse(text) as { error?: { message?: string } };
+        if (errBody?.error?.message) {
+          message = errBody.error.message;
+        }
       }
     } catch {
       // keep default message
     }
-    throw new WorkspaceApiError(message, res.status);
+    if (attempt < 2 && isWorkspaceRateLimited(res.status, message)) {
+      const delay = 800 * 2 ** attempt + Math.floor(Math.random() * 250);
+      await new Promise((resolve) => setTimeout(resolve, delay));
+      return apiFetch<T>(url, token, init, attempt + 1);
+    }
+    throw new WorkspaceApiError(
+      isWorkspaceRateLimited(res.status, message)
+        ? "Too many Google Workspace requests right now. Please wait a few seconds and try again."
+        : message,
+      res.status
+    );
   }
   if (res.status === 204) {
     return undefined as T;
@@ -655,16 +684,23 @@ export async function listGmailMessages(
   const refs = listData.messages ?? [];
   if (refs.length === 0) return [];
 
-  const details = await Promise.all(
-    refs.slice(0, 15).map((ref) =>
-      apiFetch<GmailMessage>(
-        `https://gmail.googleapis.com/gmail/v1/users/me/messages/${encodeURIComponent(
-          ref.id
-        )}?format=metadata&metadataHeaders=Subject&metadataHeaders=From&metadataHeaders=To&metadataHeaders=Date`,
-        token
+  const limited = refs.slice(0, 15);
+  const details: GmailMessage[] = [];
+  const batchSize = 5;
+  for (let i = 0; i < limited.length; i += batchSize) {
+    const chunk = limited.slice(i, i + batchSize);
+    const chunkResults = await Promise.all(
+      chunk.map((ref) =>
+        apiFetch<GmailMessage>(
+          `https://gmail.googleapis.com/gmail/v1/users/me/messages/${encodeURIComponent(
+            ref.id
+          )}?format=metadata&metadataHeaders=Subject&metadataHeaders=From&metadataHeaders=To&metadataHeaders=Date`,
+          token
+        )
       )
-    )
-  );
+    );
+    details.push(...chunkResults);
+  }
   return details.map(toGmailSummary);
 }
 
