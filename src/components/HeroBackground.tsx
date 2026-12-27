@@ -6,6 +6,7 @@ import {
   Instagram3D,
   MetaAds3D,
   Shopify3D,
+  Snapchat3D,
   TikTok3D,
   YouTube3D,
 } from "@/src/components/PlatformIcons";
@@ -101,6 +102,16 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     delay: "1.4s",
     duration: "6.2s",
     anim: "tc-float-3d-alt",
+  },
+  {
+    Icon: Snapchat3D,
+    label: "Snapchat",
+    positionClass: "bottom-[1.5%] left-1/2 -translate-x-1/2 md:bottom-[5%] md:left-[18%] md:translate-x-0",
+    sizeClass: "w-6 h-6 sm:w-8 sm:h-8 md:w-9 md:h-9 lg:w-10 lg:h-10",
+    rotate: "-7deg",
+    delay: "0.55s",
+    duration: "6.3s",
+    anim: "tc-float-3d",
   },
 ];
 

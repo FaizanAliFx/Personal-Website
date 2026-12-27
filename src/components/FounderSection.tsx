@@ -19,12 +19,12 @@ export function FounderSection() {
             <RevealBounce>
               <h2 className="font-display font-black tracking-tight text-3xl sm:text-5xl lg:text-[54px] leading-[0.98] text-brand-ink">
                 Meet the
-                <span className="block text-brand-accent">founder</span>
+                <span className="block text-brand-accent">strategist</span>
               </h2>
 
               <div className="mt-3 max-w-md mx-auto space-y-0.5">
                 <p className="font-display font-bold text-sm sm:text-base text-brand-ink">
-                  The strategist behind {profile.name} Paid Ads.
+                  Your growth partner for profitable paid ads.
                 </p>
                 <p className="text-xs sm:text-sm text-brand-muted leading-relaxed">
                   Explore {profile.experienceYears}+ years of hands-on scaling, creative direction,
@@ -33,18 +33,18 @@ export function FounderSection() {
               </div>
             </RevealBounce>
 
-            <div className="relative mt-4 sm:mt-6 max-w-3xl mx-auto flex flex-col items-center">
+            <div className="relative mt-4 sm:mt-6 max-w-5xl mx-auto flex flex-col items-center">
               <div
                 aria-hidden="true"
-                className="pointer-events-none select-none w-full flex items-center justify-center leading-[0.78] font-display font-black tracking-[-0.06em] text-[42vw] sm:text-[240px] lg:text-[290px] translate-y-5 sm:translate-y-8"
+                className="pointer-events-none select-none w-full flex items-center justify-center gap-[20vw] sm:gap-[175px] lg:gap-[215px] leading-[0.8] font-display font-black tracking-[-0.04em] text-[42vw] sm:text-[260px] lg:text-[320px] translate-y-4 sm:translate-y-7"
               >
-                <span className="text-[#0F172A] -mr-2 sm:-mr-4">F</span>
-                <span className="bg-gradient-to-b from-[#0B8FF3] via-[#086CE8] to-[#054FB3] bg-clip-text text-transparent -ml-2 sm:-ml-4">
+                <span className="text-[#0F172A]">F</span>
+                <span className="bg-gradient-to-b from-[#0B8FF3] via-[#086CE8] to-[#054FB3] bg-clip-text text-transparent">
                   A
                 </span>
               </div>
 
-              <div className="relative z-10 -mt-[38vw] sm:-mt-[215px] lg:-mt-[250px] w-[240px] sm:w-[300px] lg:w-[340px] mx-auto group">
+              <div className="relative z-10 -mt-[40vw] sm:-mt-[235px] lg:-mt-[280px] w-[235px] sm:w-[295px] lg:w-[335px] mx-auto group">
                 <img
                   src="/images/faizan-profile.webp"
                   alt={profile.name}
@@ -58,7 +58,7 @@ export function FounderSection() {
                     {profile.name}
                   </div>
                   <div className="text-[11px] sm:text-xs text-blue-50 font-medium mt-0.5">
-                    Founder &amp; Performance Marketer
+                    Performance Marketer &amp; Creative Strategist
                   </div>
                   <Link
                     href="/about"

@@ -10,6 +10,7 @@ import {
   Instagram3D,
   MetaAds3D,
   Shopify3D,
+  Snapchat3D,
   TikTok3D,
   YouTube3D,
 } from "@/src/components/PlatformIcons";
@@ -23,7 +24,7 @@ interface PlatformBadge {
 }
 
 const LOGO_SIZE_CLASS =
-  "w-[7.2vw] h-[7.2vw] min-w-[22px] min-h-[22px] max-w-[48px] max-h-[48px]";
+  "w-[6.6vw] h-[6.6vw] min-w-[20px] min-h-[20px] max-w-[46px] max-h-[46px]";
 
 const PLATFORM_BADGES: PlatformBadge[] = [
   {
@@ -35,50 +36,57 @@ const PLATFORM_BADGES: PlatformBadge[] = [
   },
   {
     label: "Google Ads",
-    left: "17%",
+    left: "16%",
     rotate: "9deg",
     delay: "0.3s",
     icon: <GoogleAds3D className={LOGO_SIZE_CLASS} />,
   },
   {
     label: "Google",
-    left: "34%",
+    left: "27%",
     rotate: "-6deg",
     delay: "0.6s",
     icon: <Google3D className={LOGO_SIZE_CLASS} />,
   },
   {
     label: "YouTube",
-    left: "47%",
+    left: "38%",
     rotate: "6deg",
     delay: "0.9s",
     icon: <YouTube3D className={LOGO_SIZE_CLASS} />,
   },
   {
     label: "TikTok",
-    left: "60%",
+    left: "49%",
     rotate: "-7deg",
     delay: "0.45s",
     icon: <TikTok3D className={LOGO_SIZE_CLASS} />,
   },
   {
+    label: "Snapchat",
+    left: "60%",
+    rotate: "8deg",
+    delay: "0.2s",
+    icon: <Snapchat3D className={LOGO_SIZE_CLASS} />,
+  },
+  {
     label: "Instagram",
     left: "77%",
-    rotate: "7deg",
+    rotate: "-6deg",
     delay: "1.1s",
     icon: <Instagram3D className={LOGO_SIZE_CLASS} />,
   },
   {
     label: "Facebook",
-    left: "88%",
-    rotate: "-8deg",
+    left: "87%",
+    rotate: "7deg",
     delay: "0.75s",
     icon: <Facebook3D className={LOGO_SIZE_CLASS} />,
   },
   {
     label: "Shopify",
     left: "96%",
-    rotate: "8deg",
+    rotate: "-7deg",
     delay: "1.35s",
     icon: <Shopify3D className={LOGO_SIZE_CLASS} />,
   },

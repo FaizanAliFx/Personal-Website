@@ -1,4 +1,5 @@
 import { type ComponentType, useId } from "react";
+import { BarChart3, Filter, Sparkles, TrendingUp } from "lucide-react";
 
 interface IconProps {
   className?: string;
@@ -13,6 +14,7 @@ export const BRAND_3D_LOGOS = {
   metaAds: "/images/logos-3d/meta-ads.png",
   googleAds: "/images/logos-3d/google-ads.png",
   tiktok: "/images/logos-3d/tiktok.png",
+  snapchat: "/images/logos-3d/snapchat.png",
 } as const;
 
 function Logo3DImage({
@@ -67,6 +69,10 @@ export function GoogleAds3D({ className = "w-7 h-7", eager = false }: IconProps 
 
 export function TikTok3D({ className = "w-7 h-7", eager = false }: IconProps & { eager?: boolean }) {
   return <Logo3DImage src={BRAND_3D_LOGOS.tiktok} alt="TikTok" className={className} eager={eager} />;
+}
+
+export function Snapchat3D({ className = "w-7 h-7", eager = false }: IconProps & { eager?: boolean }) {
+  return <Logo3DImage src={BRAND_3D_LOGOS.snapchat} alt="Snapchat" className={className} eager={eager} />;
 }
 
 export function MetaIcon({ className = "w-5 h-5" }: IconProps) {
@@ -152,6 +158,22 @@ export function PlatformBadgeChips({ className = "" }: { className?: string }) {
   );
 }
 
+function BlueStrategyIcon({
+  Icon,
+}: {
+  Icon: ComponentType<{ className?: string }>;
+}) {
+  return <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-brand-accent shrink-0" />;
+}
+
+const CreativeStrategyTickerIcon = () => (
+  <CreativePaletteIcon className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
+);
+const UnitEconomicsIcon = () => <BlueStrategyIcon Icon={TrendingUp} />;
+const FunnelMappingIcon = () => <BlueStrategyIcon Icon={Filter} />;
+const RoasModelingIcon = () => <BlueStrategyIcon Icon={BarChart3} />;
+const HooksAnglesIcon = () => <BlueStrategyIcon Icon={Sparkles} />;
+
 const COMBINED_TICKER: Array<{
   label: string;
   Icon?: ComponentType<{ className?: string; eager?: boolean }>;
@@ -159,17 +181,16 @@ const COMBINED_TICKER: Array<{
   { label: "Meta Ads", Icon: MetaAds3D },
   { label: "TikTok Ads", Icon: TikTok3D },
   { label: "Google Ads", Icon: GoogleAds3D },
-  { label: "Snapchat Ads" },
-  { label: "YouTube", Icon: YouTube3D },
-  { label: "Creative Strategy" },
-  { label: "Google", Icon: Google3D },
-  { label: "Unit Economics" },
+  { label: "Snapchat Ads", Icon: Snapchat3D },
+  { label: "YouTube Ads", Icon: YouTube3D },
+  { label: "Creative Strategy", Icon: CreativeStrategyTickerIcon },
+  { label: "Unit Economics", Icon: UnitEconomicsIcon },
   { label: "Instagram", Icon: Instagram3D },
-  { label: "Funnel Mapping" },
+  { label: "Funnel Mapping", Icon: FunnelMappingIcon },
   { label: "Facebook", Icon: Facebook3D },
-  { label: "ROAS & CAC Modeling" },
+  { label: "ROAS & CAC Modeling", Icon: RoasModelingIcon },
   { label: "Shopify", Icon: Shopify3D },
-  { label: "Hooks & Ad Angles" },
+  { label: "Hooks & Ad Angles", Icon: HooksAnglesIcon },
 ];
 
 export function PlatformStrip() {
